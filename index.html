@@ -60,16 +60,34 @@ summary{cursor:pointer;min-height:44px;padding:9px 0;font-size:14px}table{border
 .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr);gap:4px 28px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 0;align-items:baseline}
 .row b{font-size:18px}.row:hover b{text-decoration:underline}
 .about{background:var(--field)}.about .cols{margin-top:18px}
-@media(max-width:760px){.intro,.head,.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}#map{height:960px}.node{font-size:14px;padding:5px 8px;max-width:112px}.sum{font-size:17px}}
+.views{display:flex;gap:4px 24px;margin:14px 0 0}.views a{min-height:44px;padding:9px 0;font-weight:500;text-decoration:none;border-bottom:3px solid transparent}.views a:hover{border-color:var(--edge)}.views a[aria-current]{border-color:var(--ink);font-weight:700}
+body.pv :is(.chains,#map,.key,#strip,#detail,#topics,.formap),body:not(.pv) :is(#pivotview,.forpivot){display:none}
+.fields{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;align-items:end}.fields label{flex:1 1 170px;max-width:260px;font-size:14px;color:var(--soft)}
+.fields select,.fields button{display:block;width:100%;min-height:44px;font-size:16px;color:var(--ink);padding:6px 12px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg)}.fields button{width:auto}
+.scroll{overflow-x:auto;margin-top:12px}
+.pt{border-collapse:separate;border-spacing:0;min-width:100%}
+.pt :is(th,td),.pt :is(th,td):last-child{padding:0;text-align:right;border-bottom:1px solid var(--line);height:44px}
+.pt thead tr>th:nth-child(n){vertical-align:bottom;border-bottom:2px solid var(--ink);font-size:14px}.pt thead button{min-width:76px;max-width:130px;width:100%;line-height:1.35;text-align:right}
+.pt tr>:first-child{position:sticky;left:0;background:var(--bg);text-align:left;padding:6px 16px 6px 0;min-width:150px;max-width:230px;z-index:1}
+.pt button{width:100%;min-height:44px;padding:6px 12px;border:0;background:none;text-align:right;font-weight:inherit}.pt td button:hover,.pt [aria-sort] button,.pt thead button:hover{text-decoration:underline;text-underline-offset:4px}
+.pt td button[aria-pressed=true]{outline:3px solid var(--red);outline-offset:-3px}
+.pt .none{padding-right:12px;color:var(--soft)}.pt .group>*,.pt .tot,.pt tfoot>tr>*{font-weight:700}.pt .sub>:first-child{padding-left:18px}.pt tfoot tr>:nth-child(n){border-top:2px solid var(--ink);border-bottom:0}
+#picked{margin-top:32px}#picked ul{max-width:820px}
+@media(max-width:760px){.fields label{flex-basis:40%}.pt tr>:first-child{min-width:112px;max-width:132px}.intro,.head,.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}#map{height:960px}.node{font-size:14px;padding:5px 8px;max-width:112px}.sum{font-size:17px}}
 </style></head><body>
 <header class="top band">
-<div class="intro"><h1>กางไทย</h1><p><strong>แผนที่ปัญหาไทย</strong> ปัญหาใหญ่ของประเทศมักเป็นเหตุและผลของกันและกัน กดที่ประเด็นใดก็ได้เพื่อดูว่าเกิดจากอะไร ส่งผลต่ออะไร และมีใครเสนอทางแก้ไว้แล้วบ้าง <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p></div>
+<div class="intro"><h1>กางไทย</h1><p class="formap"><strong>แผนที่ปัญหาไทย</strong> ปัญหาใหญ่ของประเทศมักเป็นเหตุและผลของกันและกัน กดที่ประเด็นใดก็ได้เพื่อดูว่าเกิดจากอะไร ส่งผลต่ออะไร และมีใครเสนอทางแก้ไว้แล้วบ้าง <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p><p class="forpivot"><strong>ตารางสรุปแบบ pivot</strong> เลือกเองว่าจะนับอะไร แยกแถวและคอลัมน์ด้วยอะไร แล้วกดที่ตัวเลขเพื่อดูรายการข้างใน <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p></div>
+<nav class="views" aria-label="มุมมอง"><a href="#" id="vmap">แผนที่</a><a href="#pivot" id="vpivot">ตาราง pivot</a></nav>
 <div class="chains" id="chains" role="group" aria-label="ลูกโซ่ตัวอย่าง"><span>ดูลูกโซ่ตัวอย่าง</span></div>
 <div id="map"><svg aria-hidden="true"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:context-stroke;stroke:none;opacity:1"/></marker></defs><g id="edges"></g></svg></div>
 <div class="key"><span><i></i>สาเหตุที่ส่งมาถึงประเด็นที่เลือก</span><span><i class="r"></i>ผลที่ส่งต่อ</span><span><i class="m"></i>มีตัวเลขหรืองานวิจัยวัดไว้</span><span><i class="c"></i>มีแหล่งกล่าวถึง</span><span><i class="d"></i>สมมติฐาน</span></div>
 <p id="strip" aria-live="polite"></p>
 </header>
 <main>
+<section class="band" id="pivotview"><h2 id="ptitle"></h2><p class="cap">ตัวเลขนับจากสิ่งที่เว็บนี้รวบรวมไว้ ไม่ใช่จำนวนทั้งหมดที่มีในประเทศ</p>
+<div class="fields"><label>นับอะไร<select id="p-data"></select></label><label>แถว<select id="p-row"></select></label><label>แถวย่อย<select id="p-sub"></select></label><label>คอลัมน์<select id="p-col"></select></label><label>แสดงเป็น<select id="p-show"></select></label><label>เฉพาะหมวด<select id="p-cat"></select></label><button id="p-swap">สลับแถวกับคอลัมน์</button></div>
+<div class="scroll" id="ptable" tabindex="0" role="region" aria-labelledby="ptitle"></div>
+<div id="picked" tabindex="-1" aria-live="polite"></div></section>
 <article class="band" id="detail" tabindex="-1"><p>กำลังโหลดข้อมูล…</p></article>
 <section class="band all" id="topics"><h2>ประเด็นทั้งหมด</h2>
 <div class="tools"><input id="q" type="search" placeholder="ค้นหา เช่น หนี้ น้ำท่วม โรงเรียน" aria-label="ค้นหาประเด็น"><select id="cat" aria-label="หมวด"></select><select id="st" aria-label="ความคืบหน้าของทางแก้"></select></div>
@@ -305,15 +323,159 @@ function start(index, sources, links, topics) {
   }
   for (const id of ['q', 'cat', 'st']) $(id).addEventListener('input', drawList);
 
-  const fromHash = () => {
+  const pivot = startPivot({ sources, links, topics, byId, srcHtml, openTopic: (id) => { history.pushState(null, '', `#${id}`); fromHash(); show(id, true); } });
+
+  function fromHash() {
     const id = location.hash.slice(1);
+    const isPivot = id.split('?')[0] === 'pivot';
+    const switched = document.body.classList.contains('pv') !== isPivot;
+    document.body.classList.toggle('pv', isPivot);
+    $(isPivot ? 'vpivot' : 'vmap').setAttribute('aria-current', 'page');
+    $(isPivot ? 'vmap' : 'vpivot').removeAttribute('aria-current');
+    if (switched) scrollTo(0, 0);
+    if (isPivot) {
+      $('vmap').href = `#${selected}`;
+      pivot.open(id.split('?')[1]);
+      return;
+    }
     show(Object.hasOwn(byId, id) ? id : DEFAULT_TOPIC, false);
-  };
+  }
   addEventListener('hashchange', fromHash);
+  drawDetail();
   fromHash();
   drawList();
-  new ResizeObserver(() => { drawMap(); drawTrend(); }).observe(map);
+  new ResizeObserver(() => { if (map.clientWidth) { drawMap(); drawTrend(); } }).observe(map);
   document.fonts.ready.then(drawMap);
+}
+
+// ตาราง pivot: แต่ละชุดข้อมูลเป็นรายการแบน ๆ ที่มีค่าของทุกมิติ แล้วนับตามแถวและคอลัมน์ที่เลือก
+function startPivot({ sources, links, topics, byId, srcHtml, openTopic }) {
+  const TOTAL = '*';
+  const categories = [...new Set(topics.map((t) => t.category))];
+  const each = (fn) => topics.flatMap((t) => fn(t).map((r) => ({ topic: t.id, category: t.category, cats: [t.category], ...r })));
+  const usedIn = (t) => [...new Set([t, t.trend, ...t.solutions, ...t.research, ...t.timeline].flatMap((x) => x?.sources ?? []))];
+  const data = {
+    solutions: { name: 'ทางแก้', start: ['category', 'topic', 'status'], dims: ['category', 'topic', 'status', 'due'],
+      rows: each((t) => t.solutions.map((s) => ({ status: s.status, due: s.due ? 'yes' : 'no', text: s.text, note: STATUS[s.status], sources: s.sources }))) },
+    links: { name: 'เส้นเหตุและผล', start: ['fromCat', '', 'toCat'], dims: ['fromCat', 'from', 'toCat', 'to', 'evidence'],
+      rows: links.map((l) => ({ ...l, topic: l.from, fromCat: byId[l.from].category, toCat: byId[l.to].category, cats: [byId[l.from].category, byId[l.to].category], note: `ส่งผลต่อ ${byId[l.to].name} · ${EVIDENCE[l.evidence]}` })) },
+    events: { name: 'เหตุการณ์ในเส้นเวลา', start: ['category', '', 'year'], dims: ['category', 'topic', 'year'],
+      rows: each((t) => t.timeline.map((e) => ({ year: e.date.slice(0, 4), text: e.text, note: thaiDate(e.date), sources: e.sources }))) },
+    refs: { name: 'แหล่งอ้างอิงของแต่ละประเด็น', start: ['category', 'topic', 'kind'], dims: ['category', 'topic', 'kind'],
+      rows: each((t) => usedIn(t).map((k) => ({ kind: sources[k].primary ? 'primary' : 'other', text: '', sources: [k] }))) },
+  };
+  const pairs = (o) => Object.entries(o);
+  const ofTopics = topics.map((t) => [t.id, t.name]);
+  const ofCategories = categories.map((c) => [c, c]);
+  const DIMS = {
+    category: ['หมวด', ofCategories], topic: ['ประเด็น', ofTopics], status: ['สถานะ', pairs(STATUS)],
+    due: ['กำหนดเวลา', [['yes', 'มีกำหนดเวลา'], ['no', 'ไม่ระบุ']]],
+    fromCat: ['หมวดของสาเหตุ', ofCategories], from: ['สาเหตุ', ofTopics], toCat: ['หมวดของผล', ofCategories], to: ['ผล', ofTopics],
+    evidence: ['ระดับหลักฐาน', pairs(EVIDENCE)], kind: ['ชนิดแหล่ง', [['primary', 'ต้นทาง'], ['other', 'ข่าวหรืออ้างต่อ']]],
+    year: ['ปี', [...new Set(data.events.rows.map((r) => r.year))].sort().map((y) => [y, y])],
+  };
+  const SHOW = { count: 'จำนวน', row: '% ของแถว', col: '% ของคอลัมน์', all: '% ของทั้งหมด' };
+  const FIELDS = ['data', 'row', 'sub', 'col', 'show', 'cat'];
+  const state = {};
+  let sort = null;
+
+  // ค่าที่มาจากลิงก์อาจผิดหรือขัดกัน จึงแก้ให้ใช้ได้ก่อนวาดเสมอ
+  function settle() {
+    if (!Object.hasOwn(data, state.data)) state.data = 'solutions';
+    const { dims, start } = data[state.data];
+    if (!dims.includes(state.row) || !dims.includes(state.col) || state.row === state.col) [state.row, state.sub, state.col] = start;
+    if (!dims.includes(state.sub) || state.sub === state.row || state.sub === state.col) state.sub = '';
+    if (!Object.hasOwn(SHOW, state.show)) state.show = 'count';
+    if (!categories.includes(state.cat)) state.cat = '';
+  }
+
+  function draw() {
+    settle();
+    const set = data[state.data];
+    const options = (id, list) => { $(`p-${id}`).innerHTML = list.map(([k, v]) => `<option value="${esc(k)}"${k === state[id] ? ' selected' : ''}>${esc(v)}</option>`).join(''); };
+    const dims = set.dims.map((d) => [d, DIMS[d][0]]);
+    options('data', pairs(data).map(([k, d]) => [k, d.name]));
+    options('row', dims);
+    options('col', dims);
+    options('sub', [['', 'ไม่แยกย่อย'], ...dims.filter(([d]) => d !== state.row && d !== state.col)]);
+    options('show', pairs(SHOW));
+    options('cat', [['', 'ทุกหมวด'], ...ofCategories]);
+    $('ptitle').textContent = `${set.name} แยกตาม${DIMS[state.row][0]}และ${DIMS[state.col][0]}`;
+    $('picked').innerHTML = '';
+
+    const rows = set.rows.filter((r) => !state.cat || r.cats.includes(state.cat));
+    const colOf = (list, c) => (c === TOTAL ? list : list.filter((r) => r[state.col] === c));
+    const cols = [...DIMS[state.col][1].filter(([k]) => colOf(rows, k).length), [TOTAL, 'รวม']];
+    if (sort && !cols.some(([k]) => k === sort)) sort = null;
+    const split = (list, dim) => {
+      const found = DIMS[dim][1].map(([k, name]) => ({ name, list: list.filter((r) => r[dim] === k) })).filter((g) => g.list.length);
+      return sort ? found.sort((a, b) => colOf(b.list, sort).length - colOf(a.list, sort).length) : found;
+    };
+    const lines = split(rows, state.row).flatMap((g) => [
+      { ...g, kind: state.sub ? 'group' : 'leaf' },
+      ...(state.sub ? split(g.list, state.sub).map((s) => ({ ...s, full: `${g.name} · ${s.name}`, kind: 'sub' })) : []),
+    ]);
+    const value = (line, c) => {
+      const n = colOf(line.list, c).length;
+      const base = { count: 0, row: line.list.length, col: colOf(rows, c).length, all: rows.length }[state.show];
+      return base ? n / base * 100 : n;
+    };
+    const max = Math.max(...lines.filter((l) => l.kind !== 'group').flatMap((l) => cols.slice(0, -1).map(([c]) => value(l, c))));
+    const cells = [];
+    const cell = (line, [c, name]) => {
+      const list = colOf(line.list, c);
+      const tot = c === TOTAL ? 'tot' : '';
+      if (!list.length) return `<td class="none ${tot}">–</td>`;
+      const v = value(line, c);
+      const shade = !tot && ['leaf', 'sub'].includes(line.kind) ? ` style="background:color-mix(in srgb,var(--mark) ${Math.round(6 + v / max * 34)}%,var(--bg))"` : '';
+      const title = [line.full ?? line.name, tot ? '' : name].filter(Boolean).join(' · ');
+      cells.push({ title, list });
+      return `<td class="${tot}"${shade}><button data-i="${cells.length - 1}" aria-pressed="false" aria-label="${esc(title)} ${list.length} รายการ">${state.show === 'count' ? v : `${v.toFixed(v < 10 && v % 1 ? 1 : 0)}%`}</button></td>`;
+    };
+    const lineHtml = (line) => `<tr class="${line.kind}"><th scope="row">${esc(line.name)}</th>${cols.map((c) => cell(line, c)).join('')}</tr>`;
+    $('ptable').innerHTML = `<table class="pt"><thead><tr><th scope="col">${esc([state.row, state.sub].filter(Boolean).map((d) => DIMS[d][0]).join(' / '))}</th>${cols.map(([k, name]) =>
+      `<th scope="col"${k === sort ? ' aria-sort="descending"' : ''}><button data-c="${esc(k)}" title="เรียงจากมากไปน้อย">${esc(name)}${k === sort ? ' ↓' : ''}</button></th>`).join('')}</tr></thead>
+      <tbody>${lines.map(lineHtml).join('')}</tbody><tfoot>${lineHtml({ name: 'รวม', full: 'ทั้งหมด', list: rows, kind: 'sum' })}</tfoot></table>`;
+    $('ptable').querySelectorAll('[data-c]').forEach((b) => { b.onclick = () => {
+      sort = sort === b.dataset.c ? null : b.dataset.c;
+      draw();
+      $('ptable').querySelector(`[data-c="${CSS.escape(b.dataset.c)}"]`).focus({ preventScroll: true });
+    }; });
+    $('ptable').querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => {
+      $('ptable').querySelectorAll('[aria-pressed=true]').forEach((x) => x.setAttribute('aria-pressed', false));
+      b.setAttribute('aria-pressed', true);
+      pick(cells[b.dataset.i]);
+    }; });
+  }
+
+  function pick({ title, list }) {
+    $('picked').innerHTML = `<h3>${esc(title)} (${list.length} รายการ)</h3><ul>${list.map((r) => `<li><button class="jump" data-t="${r.topic}">${esc(byId[r.topic].name)}</button>${r.note ? `<div class="who">${esc(r.note)}</div>` : ''}${r.text ? `<div>${esc(r.text)}</div>` : ''}${srcHtml(r.sources)}</li>`).join('')}</ul>`;
+    $('picked').querySelectorAll('.jump').forEach((b) => { b.onclick = () => openTopic(b.dataset.t); });
+    $('picked').scrollIntoView({ block: 'nearest' });
+  }
+
+  function update() {
+    draw();
+    history.replaceState(null, '', `#pivot?${new URLSearchParams(FIELDS.filter((f) => state[f]).map((f) => [f, state[f]]))}`);
+  }
+  for (const f of FIELDS) {
+    $(`p-${f}`).addEventListener('change', (e) => {
+      const old = state[f];
+      state[f] = e.target.value;
+      if (f === 'data') [state.row, state.sub, state.col] = data[state.data].start;
+      // เลือกมิติเดียวกันทั้งแถวและคอลัมน์ไม่ได้ จึงสลับให้
+      if (f === 'row' && state.col === state.row) state.col = old;
+      if (f === 'col' && state.row === state.col) state.row = old;
+      update();
+    });
+  }
+  $('p-swap').onclick = () => { [state.row, state.col] = [state.col, state.row]; update(); };
+
+  return { open(query) {
+    const params = new URLSearchParams(query);
+    if (query) for (const f of FIELDS) state[f] = params.get(f) ?? '';
+    draw();
+  } };
 }
 
 try {
