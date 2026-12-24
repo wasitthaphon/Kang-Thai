@@ -1,5 +1,5 @@
 {
- "updated": "2569-12-24",
+ "updated": "2569-12-25",
  "topics": [
   "pm25",
   "burning",
@@ -13,7 +13,15 @@
   "corruption",
   "growth",
   "road",
-  "scam"
+  "scam",
+  "hospital",
+  "fiscal",
+  "mental",
+  "ncd",
+  "informal",
+  "waste",
+  "factory",
+  "river"
  ],
  "chains": [
   {
@@ -41,6 +49,25 @@
     "dropout",
     "learning",
     "inequality"
+   ]
+  },
+  {
+   "name": "จากการเผาถึงโรงพยาบาล",
+   "path": [
+    "burning",
+    "pm25",
+    "ncd",
+    "hospital"
+   ]
+  },
+  {
+   "name": "หนี้ถึงใจ",
+   "path": [
+    "farmdebt",
+    "hhdebt",
+    "mental",
+    "growth",
+    "fiscal"
    ]
   }
  ]

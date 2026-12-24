@@ -31,6 +31,7 @@ for (const id of index.topics) {
   check(t.id === id, `${id}: id ไม่ตรงกับชื่อไฟล์`);
   for (const field of ['name', 'category', 'summary', 'gap']) check(t[field], `${id}: ไม่มี ${field}`);
   check(t.headline?.value && t.headline?.caption, `${id}: ไม่มีตัวเลขหลัก`);
+  check(['wide', 'mobile'].every((k) => t.position?.[k]?.length === 2), `${id}: ไม่มีตำแหน่งในแผนที่`);
   check(DATE.test(t.checked), `${id}: วันที่ตรวจไม่ถูกต้อง`);
   checkSources(t.sources, `${id} ตัวเลขหลัก`);
   if (t.trend) {
@@ -57,6 +58,7 @@ for (const l of links) {
   check(index.topics.includes(l.from) && index.topics.includes(l.to), `${where}: ไม่มีประเด็นนี้`);
   check(EVIDENCE.includes(l.evidence), `${where}: ระดับหลักฐานไม่ถูกต้อง`);
   check(l.text, `${where}: ไม่มีคำอธิบาย`);
+  check(['wide', 'mobile'].every((k) => Number.isFinite(l.bend?.[k])), `${where}: ไม่มีค่าความโค้ง`);
   checkSources(l.sources, where);
 }
 for (const chain of index.chains) {

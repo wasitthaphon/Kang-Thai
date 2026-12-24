@@ -7,7 +7,10 @@
   "sources": [
    "agr"
   ],
-  "bend": 0
+  "bend": {
+   "wide": -0.01,
+   "mobile": 0.11
+  }
  },
  {
   "from": "flood",
@@ -17,7 +20,10 @@
   "sources": [
    "soc"
   ],
-  "bend": -0.12
+  "bend": {
+   "wide": 0.01,
+   "mobile": 0.03
+  }
  },
  {
   "from": "flood",
@@ -27,7 +33,10 @@
   "sources": [
    "wb"
   ],
-  "bend": 0.02
+  "bend": {
+   "wide": -0.29,
+   "mobile": 0.3
+  }
  },
  {
   "from": "farmdebt",
@@ -38,7 +47,10 @@
    "tgh",
    "sei"
   ],
-  "bend": 0
+  "bend": {
+   "wide": 0.06,
+   "mobile": -0.01
+  }
  },
  {
   "from": "farmdebt",
@@ -48,7 +60,10 @@
   "sources": [
    "fd"
   ],
-  "bend": 0
+  "bend": {
+   "wide": -0.25,
+   "mobile": 0.11
+  }
  },
  {
   "from": "burning",
@@ -59,7 +74,10 @@
    "amarin",
    "pier"
   ],
-  "bend": 0
+  "bend": {
+   "wide": -0.02,
+   "mobile": 0
+  }
  },
  {
   "from": "pm25",
@@ -69,7 +87,10 @@
   "sources": [
    "air"
   ],
-  "bend": 0
+  "bend": {
+   "wide": 0,
+   "mobile": -0.25
+  }
  },
  {
   "from": "aging",
@@ -79,7 +100,10 @@
   "sources": [
    "wb"
   ],
-  "bend": -0.16
+  "bend": {
+   "wide": 0.02,
+   "mobile": -0.05
+  }
  },
  {
   "from": "aging",
@@ -89,7 +113,10 @@
   "sources": [
    "fd"
   ],
-  "bend": 0
+  "bend": {
+   "wide": -0.15,
+   "mobile": 0.01
+  }
  },
  {
   "from": "aging",
@@ -99,7 +126,10 @@
   "sources": [
    "sc"
   ],
-  "bend": 0
+  "bend": {
+   "wide": -0.02,
+   "mobile": 0.01
+  }
  },
  {
   "from": "scam",
@@ -109,7 +139,10 @@
   "sources": [
    "sc"
   ],
-  "bend": 0.1
+  "bend": {
+   "wide": 0.25,
+   "mobile": -0.07
+  }
  },
  {
   "from": "hhdebt",
@@ -120,7 +153,10 @@
    "wb",
    "imf"
   ],
-  "bend": -0.1
+  "bend": {
+   "wide": 0.14,
+   "mobile": 0.1
+  }
  },
  {
   "from": "growth",
@@ -130,7 +166,10 @@
   "sources": [
    "imf"
   ],
-  "bend": -0.1
+  "bend": {
+   "wide": 0.15,
+   "mobile": 0.1
+  }
  },
  {
   "from": "hhdebt",
@@ -140,7 +179,10 @@
   "sources": [
    "inter"
   ],
-  "bend": 0
+  "bend": {
+   "wide": 0.04,
+   "mobile": 0.04
+  }
  },
  {
   "from": "hhdebt",
@@ -150,7 +192,10 @@
   "sources": [
    "kid"
   ],
-  "bend": 0
+  "bend": {
+   "wide": -0.01,
+   "mobile": -0.02
+  }
  },
  {
   "from": "inequality",
@@ -160,7 +205,10 @@
   "sources": [
    "why"
   ],
-  "bend": 0
+  "bend": {
+   "wide": 0.05,
+   "mobile": -0.03
+  }
  },
  {
   "from": "dropout",
@@ -171,7 +219,10 @@
    "eef",
    "pisa"
   ],
-  "bend": 0
+  "bend": {
+   "wide": 0,
+   "mobile": 0.04
+  }
  },
  {
   "from": "learning",
@@ -181,7 +232,10 @@
   "sources": [
    "wbs"
   ],
-  "bend": 0.28
+  "bend": {
+   "wide": 0,
+   "mobile": -0.04
+  }
  },
  {
   "from": "learning",
@@ -191,7 +245,10 @@
   "sources": [
    "wbs"
   ],
-  "bend": 0
+  "bend": {
+   "wide": 0,
+   "mobile": 0.01
+  }
  },
  {
   "from": "corruption",
@@ -201,7 +258,10 @@
   "sources": [
    "cpw"
   ],
-  "bend": 0.12
+  "bend": {
+   "wide": 0.07,
+   "mobile": 0.09
+  }
  },
  {
   "from": "road",
@@ -211,6 +271,204 @@
   "sources": [
    "roadc"
   ],
-  "bend": 0
+  "bend": {
+   "wide": -0.03,
+   "mobile": 0.02
+  }
+ },
+ {
+  "from": "aging",
+  "to": "hospital",
+  "evidence": "cited",
+  "text": "บทวิเคราะห์งบบัตรทองระบุว่าสังคมสูงวัยทำให้ความต้องการรักษาเพิ่มขึ้น เร็วกว่างบที่ได้รับ",
+  "sources": [
+   "hosp2"
+  ],
+  "bend": {
+   "wide": -0.25,
+   "mobile": -0.23
+  }
+ },
+ {
+  "from": "ncd",
+  "to": "hospital",
+  "evidence": "cited",
+  "text": "โรคไม่ติดต่อเรื้อรังเป็นหนึ่งในเหตุที่ทำให้ความต้องการรักษาและต้นทุนของโรงพยาบาลเพิ่มขึ้น",
+  "sources": [
+   "hosp2"
+  ],
+  "bend": {
+   "wide": 0.01,
+   "mobile": -0.04
+  }
+ },
+ {
+  "from": "pm25",
+  "to": "ncd",
+  "evidence": "cited",
+  "text": "กรมอนามัยเตือนว่าฝุ่นทำให้ผู้ป่วยหอบหืด ปอดอุดกั้นเรื้อรัง และโรคหัวใจมีอาการกำเริบ",
+  "sources": [
+   "pmh"
+  ],
+  "bend": {
+   "wide": 0,
+   "mobile": 0
+  }
+ },
+ {
+  "from": "ncd",
+  "to": "growth",
+  "evidence": "measured",
+  "text": "ความสูญเสียจากโรคเรื้อรังคิดเป็นราว 9.7% ของ GDP ส่วนใหญ่มาจากผลิตภาพที่หายไปและการเสียชีวิตก่อนวัย ข้อมูลฐานปี 2562",
+  "sources": [
+   "ncdc"
+  ],
+  "bend": {
+   "wide": 0.03,
+   "mobile": -0.24
+  }
+ },
+ {
+  "from": "hhdebt",
+  "to": "mental",
+  "evidence": "cited",
+  "text": "บทวิเคราะห์สาเหตุการฆ่าตัวตายจัดหนี้สินเป็นปัจจัยกระตุ้นอันดับสาม รองจากความขัดแย้งในความสัมพันธ์และการสูญเสีย",
+  "sources": [
+   "mhsep"
+  ],
+  "bend": {
+   "wide": 0,
+   "mobile": 0
+  }
+ },
+ {
+  "from": "mental",
+  "to": "growth",
+  "evidence": "measured",
+  "text": "ปัญหาสุขภาพจิตทำให้สูญเสียราว 112,281 ล้านบาทต่อปี รวมแรงงานที่หายไป 38,547 ล้านบาท ตามที่ข่าวอ้าง",
+  "sources": [
+   "mhdec"
+  ],
+  "bend": {
+   "wide": 0.04,
+   "mobile": -0.01
+  }
+ },
+ {
+  "from": "aging",
+  "to": "fiscal",
+  "evidence": "cited",
+  "text": "สศช. เตือนว่ารายจ่ายสวัสดิการโตเร็วกว่ารายรับ โดยหมวดเกษียณและเสียชีวิตเป็นส่วนใหญ่ที่สุดที่ 41%",
+  "sources": [
+   "welf"
+  ],
+  "bend": {
+   "wide": 0.04,
+   "mobile": -0.3
+  }
+ },
+ {
+  "from": "growth",
+  "to": "fiscal",
+  "evidence": "cited",
+  "text": "เศรษฐกิจโตต่ำทำให้ฐาน GDP ขยายช้า หนี้จึงเพิ่มขึ้นเมื่อเทียบกับ GDP",
+  "sources": [
+   "bbl"
+  ],
+  "bend": {
+   "wide": -0.11,
+   "mobile": -0.01
+  }
+ },
+ {
+  "from": "informal",
+  "to": "fiscal",
+  "evidence": "cited",
+  "text": "เงินสมทบจากผู้ประกันตนและนายจ้างมีเพียง 13.6% ของรายรับสวัสดิการ สศช. จึงเสนอให้ดึงแรงงานนอกระบบเข้ามาร่วมจ่าย",
+  "sources": [
+   "welf"
+  ],
+  "bend": {
+   "wide": 0,
+   "mobile": 0.07
+  }
+ },
+ {
+  "from": "informal",
+  "to": "inequality",
+  "evidence": "hypothesis",
+  "text": "ลูกจ้างนอกระบบได้ค่าจ้างราวสองในสามของในระบบ จึงน่าจะเพิ่มความเหลื่อมล้ำ แต่ยังไม่พบงานที่วัดตรง ๆ",
+  "sources": [
+   "nsoi"
+  ],
+  "bend": {
+   "wide": -0.01,
+   "mobile": -0.04
+  }
+ },
+ {
+  "from": "learning",
+  "to": "informal",
+  "evidence": "hypothesis",
+  "text": "แรงงานนอกระบบเกือบครึ่งเรียนไม่เกินประถม ทักษะที่จำกัดอาจทำให้เข้างานในระบบยาก แต่ข้อมูลนี้แสดงเพียงความสัมพันธ์",
+  "sources": [
+   "nsoi"
+  ],
+  "bend": {
+   "wide": 0.01,
+   "mobile": -0.01
+  }
+ },
+ {
+  "from": "factory",
+  "to": "informal",
+  "evidence": "hypothesis",
+  "text": "คนที่ออกจากระบบประกันสังคมราว 80% ไปทำงานนอกระบบ แต่ข้อมูลไม่ได้แยกว่าออกเพราะโรงงานปิด",
+  "sources": [
+   "infp"
+  ],
+  "bend": {
+   "wide": 0.01,
+   "mobile": 0.01
+  }
+ },
+ {
+  "from": "factory",
+  "to": "growth",
+  "evidence": "hypothesis",
+  "text": "โรงงานที่ปิดทำให้ฐานการผลิตและการจ้างงานหดลง แต่ยังไม่พบตัวเลขว่ากระทบ GDP เท่าใด",
+  "sources": [
+   "fac"
+  ],
+  "bend": {
+   "wide": 0,
+   "mobile": 0.02
+  }
+ },
+ {
+  "from": "waste",
+  "to": "farmdebt",
+  "evidence": "hypothesis",
+  "text": "มลพิษที่ปราจีนบุรีทำให้ผู้เลี้ยงปลา 79 รายเสียหายราว 140–150 ล้านบาท รายได้ที่หายไปอาจทำให้ต้องกู้เพิ่ม",
+  "sources": [
+   "was1"
+  ],
+  "bend": {
+   "wide": 0,
+   "mobile": 0
+  }
+ },
+ {
+  "from": "river",
+  "to": "farmdebt",
+  "evidence": "hypothesis",
+  "text": "โรงสีบางแห่งในแม่สายชะลอรับซื้อข้าว รายได้ที่ลดลงอาจทำให้เกษตรกรเป็นหนี้เพิ่ม แต่ยังไม่พบข้อมูลที่วัดได้",
+  "sources": [
+   "kok2"
+  ],
+  "bend": {
+   "wide": -0.01,
+   "mobile": -0.01
+  }
  }
 ]

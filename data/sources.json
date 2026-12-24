@@ -378,5 +378,210 @@
   "name": "THE STANDARD อ้าง ACSC 2569",
   "url": "https://thestandard.co/cybercrime-statistics-thailand-2025/",
   "primary": false
+ },
+ "hosp3": {
+  "name": "Thai PBS Policy Watch งบบัตรทอง ตอน 3",
+  "url": "https://policywatch.thaipbs.or.th/article/life-394",
+  "primary": false
+ },
+ "hosp2": {
+  "name": "Thai PBS Policy Watch งบบัตรทอง ตอน 2",
+  "url": "https://policywatch.thaipbs.or.th/article/life-392",
+  "primary": false
+ },
+ "hospw": {
+  "name": "Hfocus 23 พ.ย. 2569",
+  "url": "https://www.hfocus.org/content/2026/11/40367",
+  "primary": false
+ },
+ "fis1": {
+  "name": "Thai PBS Policy Watch 18 ธ.ค. 2569",
+  "url": "https://policywatch.thaipbs.or.th/article/finance-187",
+  "primary": false
+ },
+ "fiscab": {
+  "name": "เดลินิวส์ มติ ครม. 15 ธ.ค. 2569",
+  "url": "https://www.dailynews.co.th/news/6444547/",
+  "primary": false
+ },
+ "fisvat": {
+  "name": "ฐานเศรษฐกิจ 14 ธ.ค. 2569",
+  "url": "https://www.thansettakij.com/economy/675875",
+  "primary": false
+ },
+ "pdmo": {
+  "name": "สบน. หนี้สาธารณะ มิ.ย. 2569",
+  "url": "https://backend.pdmo.go.th/uploads/documents/2026/Jul/20260731181359_8070.pdf",
+  "primary": true
+ },
+ "fisy": {
+  "name": "FocusEconomics หนี้สาธารณะไทย",
+  "url": "https://www.focus-economics.com/country-indicator/thailand/public-debt/",
+  "primary": false
+ },
+ "welf": {
+  "name": "ฐานเศรษฐกิจ อ้าง สศช. 9 ต.ค. 2569",
+  "url": "https://www.thansettakij.com/economy/671007",
+  "primary": false
+ },
+ "bbl": {
+  "name": "ธนาคารกรุงเทพ พ.ค. 2569",
+  "url": "https://www.bangkokbank.com/content/dam/bangkokbank/business-units/research-report1/blog/2026/en/20260512-thailand-public-debt-en.pdf",
+  "primary": true
+ },
+ "mhser": {
+  "name": "สช. รายงานสุขภาพจิต ปีงบ 2557–2567",
+  "url": "https://www.nationalhealth.or.th/storage/ebooks_attach/Mental_Health_Category.pdf",
+  "primary": true
+ },
+ "mhjan": {
+  "name": "ฐานเศรษฐกิจ ม.ค. 2569",
+  "url": "https://www.thansettakij.com/health-wellness/health/648415",
+  "primary": false
+ },
+ "mhoct": {
+  "name": "ฐานเศรษฐกิจ ต.ค. 2568",
+  "url": "https://www.thansettakij.com/health-wellness/health/640448",
+  "primary": false
+ },
+ "mhdec": {
+  "name": "เดลินิวส์ 2 ธ.ค. 2569",
+  "url": "https://www.dailynews.co.th/articles/6405033/",
+  "primary": false
+ },
+ "mhsep": {
+  "name": "ฐานเศรษฐกิจ ก.ย. 2569",
+  "url": "https://www.thansettakij.com/health-wellness/669945",
+  "primary": false
+ },
+ "mhpw": {
+  "name": "Thai PBS Policy Watch 22 ต.ค. 2569",
+  "url": "https://policywatch.thaipbs.or.th/article/life-398",
+  "primary": false
+ },
+ "mhgeo": {
+  "name": "งานวิจัยอัตราฆ่าตัวตายเชิงพื้นที่ ปี 2553–2562",
+  "url": "https://so06.tci-thaijo.org/index.php/hej/article/download/286805/191236/1275096",
+  "primary": true
+ },
+ "nhes": {
+  "name": "ข่าวสด ผลสำรวจสุขภาพครั้งที่ 7",
+  "url": "https://www.khaosod.co.th/monitor-news/news_10022025",
+  "primary": false
+ },
+ "nhes6": {
+  "name": "ฐานเศรษฐกิจ เทียบสำรวจสุขภาพครั้งที่ 6 กับ 7",
+  "url": "https://www.thansettakij.com/health-wellness/wellbeing/637206",
+  "primary": false
+ },
+ "ncdc": {
+  "name": "ฐานเศรษฐกิจ พ.ย. 2569 อ้างรายงาน WHO และ UNDP",
+  "url": "https://www.thansettakij.com/health-wellness/health/674108",
+  "primary": false
+ },
+ "ncdh": {
+  "name": "Hfocus 17 ธ.ค. 2569",
+  "url": "https://www.hfocus.org/content/2026/12/40630",
+  "primary": false
+ },
+ "salt": {
+  "name": "กรุงเทพธุรกิจ ภาษีความเค็ม ก.พ. 2569",
+  "url": "https://www.bangkokbiznews.com/economics/1222133",
+  "primary": false
+ },
+ "pmh": {
+  "name": "Hfocus อ้างกรมอนามัย 11 ธ.ค. 2569",
+  "url": "https://www.hfocus.org/content/2026/12/40573",
+  "primary": false
+ },
+ "nsoi": {
+  "name": "สำนักงานสถิติฯ สำรวจแรงงานนอกระบบ 2568",
+  "url": "https://www.nso.go.th/nsoweb/storage/survey_detail/2026/20251126091907_74347.pdf",
+  "primary": true
+ },
+ "nsoe": {
+  "name": "สำนักงานสถิติฯ ผู้สูงอายุนอกระบบ 2568",
+  "url": "https://www.nso.go.th/nsoweb/storage/survey_detail/2026/20260402160956_83051.pdf",
+  "primary": true
+ },
+ "infp": {
+  "name": "Thai PBS Policy Watch อ้าง PIER 26 พ.ย. 2569",
+  "url": "https://policywatch.thaipbs.or.th/article/economy-321",
+  "primary": false
+ },
+ "nsf": {
+  "name": "กรุงเทพธุรกิจ กอช. ต.ค. 2569",
+  "url": "https://www.bangkokbiznews.com/economics/1258040",
+  "primary": false
+ },
+ "was1": {
+  "name": "Thai PBS Policy Watch อ้าง สศช. 23 พ.ย. 2569",
+  "url": "https://policywatch.thaipbs.or.th/article/environment-243",
+  "primary": false
+ },
+ "was2": {
+  "name": "Thai PBS Policy Watch 11 ธ.ค. 2569",
+  "url": "https://policywatch.thaipbs.or.th/article/environment-252",
+  "primary": false
+ },
+ "waslaw": {
+  "name": "โพสต์ทูเดย์ 20 ธ.ค. 2569",
+  "url": "https://www.posttoday.com/politics/753578",
+  "primary": false
+ },
+ "wasaml": {
+  "name": "ไทยรัฐ 29 ต.ค. 2569",
+  "url": "https://www.thairath.co.th/news/politic/2969095",
+  "primary": false
+ },
+ "fac": {
+  "name": "ประชาชาติธุรกิจ อ้างศูนย์วิจัยกสิกรไทย ส.ค. 2569",
+  "url": "https://www.prachachat.net/finance/news-2045756",
+  "primary": false
+ },
+ "facq": {
+  "name": "Thai PBS Policy Watch อ้าง สศช. พ.ค. 2569",
+  "url": "https://policywatch.thaipbs.or.th/article/investment-136",
+  "primary": false
+ },
+ "fac67": {
+  "name": "ไทยรัฐมันนี่ อ้าง สสว. พ.ค. 2568",
+  "url": "https://www.thairath.co.th/money/economics/thai_economics/2861272",
+  "primary": false
+ },
+ "cn": {
+  "name": "ฐานเศรษฐกิจ 2 ก.ย. 2569",
+  "url": "https://www.thansettakij.com/economy/668000",
+  "primary": false
+ },
+ "duty": {
+  "name": "กรมประชาสัมพันธ์ 17 ก.ย. 2569",
+  "url": "https://prd.go.th/main/article/5f7161bd-ffd3-43ce-a715-a420a57a491a",
+  "primary": true
+ },
+ "duty30": {
+  "name": "กรุงเทพธุรกิจ พ.ย. 2569",
+  "url": "https://www.bangkokbiznews.com/economics/1260379",
+  "primary": false
+ },
+ "kok1": {
+  "name": "Thai PBS 5 พ.ย. 2569",
+  "url": "https://www.thaipbs.or.th/news/content/572238",
+  "primary": false
+ },
+ "kok2": {
+  "name": "Thai PBS Policy Watch 24 พ.ย. 2569",
+  "url": "https://policywatch.thaipbs.or.th/article/environment-244",
+  "primary": false
+ },
+ "kok3": {
+  "name": "The Nation ธ.ค. 2569",
+  "url": "https://www.nationthailand.com/news/general/40074789",
+  "primary": false
+ },
+ "kokw": {
+  "name": "ไทยรัฐ 16 ธ.ค. 2569",
+  "url": "https://www.thairath.co.th/news/politic/2978560",
+  "primary": false
  }
 }

@@ -20,7 +20,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .chains{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px;align-items:center}
 .pill{min-height:44px;padding:6px 16px;border:1.5px solid var(--ink);background:transparent;border-radius:22px}
 .pill[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#map{position:relative;height:540px;margin-top:8px}
+#map{position:relative;height:640px;margin-top:20px}
 #map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #map path{fill:none;stroke:var(--edge);stroke-width:1.8}
 #map path.measured{stroke-width:3.5}#map path.hypothesis{stroke-dasharray:5 5}
@@ -60,7 +60,7 @@ summary{cursor:pointer;min-height:44px;padding:9px 0;font-size:14px}table{border
 .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr);gap:4px 28px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 0;align-items:baseline}
 .row b{font-size:18px}.row:hover b{text-decoration:underline}
 .about{background:var(--field)}.about .cols{margin-top:18px}
-@media(max-width:760px){.intro,.head,.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}#map{height:640px}.node{font-size:14px;padding:5px 8px;max-width:112px}.sum{font-size:17px}}
+@media(max-width:760px){.intro,.head,.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}#map{height:960px}.node{font-size:14px;padding:5px 8px;max-width:112px}.sum{font-size:17px}}
 </style></head><body>
 <header class="top band">
 <div class="intro"><h1>กางไทย</h1><p><strong>แผนที่ปัญหาไทย</strong> ปัญหาใหญ่ของประเทศมักเป็นเหตุและผลของกันและกัน กดที่ประเด็นใดก็ได้เพื่อดูว่าเกิดจากอะไร ส่งผลต่ออะไร และมีใครเสนอทางแก้ไว้แล้วบ้าง <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p></div>
@@ -148,8 +148,8 @@ function start(index, sources, links, topics) {
       const b = box[l.to];
       const dx = b[0] - a[0];
       const dy = b[1] - a[1];
-      const cx = (a[0] + b[0]) / 2 - dy * l.bend;
-      const cy = (a[1] + b[1]) / 2 + dx * l.bend;
+      const cx = (a[0] + b[0]) / 2 - dy * l.bend[layout];
+      const cy = (a[1] + b[1]) / 2 + dx * l.bend[layout];
       const from = edgeOf(a, cx - a[0], cy - a[1]);
       const to = edgeOf(b, cx - b[0], cy - b[1]);
       const inPath = path?.some((id, i) => id === l.from && path[i + 1] === l.to);
