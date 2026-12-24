@@ -1,0 +1,47 @@
+{
+ "updated": "2569-12-24",
+ "topics": [
+  "pm25",
+  "burning",
+  "farmdebt",
+  "hhdebt",
+  "aging",
+  "dropout",
+  "learning",
+  "inequality",
+  "flood",
+  "corruption",
+  "growth",
+  "road",
+  "scam"
+ ],
+ "chains": [
+  {
+   "name": "จากน้ำท่วมถึงฝุ่น",
+   "path": [
+    "flood",
+    "farmdebt",
+    "burning",
+    "pm25",
+    "growth"
+   ]
+  },
+  {
+   "name": "วงจรหนี้กับเศรษฐกิจ",
+   "path": [
+    "hhdebt",
+    "growth",
+    "hhdebt"
+   ]
+  },
+  {
+   "name": "ความจนข้ามรุ่น",
+   "path": [
+    "inequality",
+    "dropout",
+    "learning",
+    "inequality"
+   ]
+  }
+ ]
+}

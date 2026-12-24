@@ -4,7 +4,7 @@
 <meta name="claude:search" content="แผนที่ปัญหาสำคัญของประเทศไทยแบบโต้ตอบ กดเลือกประเด็นเพื่อดูสถานการณ์ แนวทางแก้ งานวิจัย แหล่งอ้างอิง และเส้นเหตุและผลที่โยงปัญหาเข้าด้วยกันเป็นลูกโซ่ พื้นสีเหลืองดาวเรือง มีช่องค้นหาและตัวกรอง An interactive issue tracker, causal map and policy tracker for Thailand.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17110c);--ink:light-dark(#1d1410,#f7ecdd);--soft:light-dark(#66574d,#c0ae9c);--line:light-dark(#dccfc2,#48392d);--field:light-dark(#f7b718,#3a2606);--node:light-dark(#fff,#1d140b);--red:light-dark(#b3121d,#ff8a7d);--redbg:light-dark(#b3121d,#a11a22);--edge:light-dark(#8a5c00,#a8803a);--panel:light-dark(#fdf1d3,#261b10)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17110c);--ink:light-dark(#1d1410,#f7ecdd);--soft:light-dark(#66574d,#c0ae9c);--line:light-dark(#dccfc2,#48392d);--field:light-dark(#f7b718,#3a2606);--node:light-dark(#fff,#1d140b);--red:light-dark(#b3121d,#ff8a7d);--redbg:light-dark(#b3121d,#a11a22);--edge:light-dark(#8a5c00,#a8803a);--panel:light-dark(#fdf1d3,#261b10);--mark:light-dark(#b3121d,#ee6557)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -23,13 +23,13 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 #map{position:relative;height:540px;margin-top:8px}
 #map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #map path{fill:none;stroke:var(--edge);stroke-width:1.8}
-#map path.h{stroke-dasharray:5 5}
-#map.on path{opacity:.22}#map.on path.out{stroke:var(--red);stroke-width:3.5;opacity:1}#map.on path.in{stroke:var(--ink);stroke-width:3.5;opacity:1}
+#map path.measured{stroke-width:3.5}#map path.hypothesis{stroke-dasharray:5 5}
+#map.on path{opacity:.22}#map.on path.out{stroke:var(--red);opacity:1}#map.on path.in{stroke:var(--ink);opacity:1}#map.on path:is(.in,.out){stroke-width:2.5}#map.on path:is(.in,.out).measured{stroke-width:5}
 .node{position:absolute;transform:translate(-50%,-50%);min-height:44px;padding:6px 14px;background:var(--node);border:2px solid var(--ink);border-radius:8px;font-weight:500;line-height:1.35;text-align:center;text-wrap:balance;width:max-content;max-width:190px}
 #map.on .node{border-color:var(--edge)}#map.on .node.near{border-color:var(--ink)}
 .node.sel{background:var(--redbg)!important;border-color:var(--redbg)!important;color:#fff}
 .key{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:14px;margin-top:10px}
-.key i{display:inline-block;width:30px;border-top:3px solid var(--ink);vertical-align:middle;margin-right:8px}.key .r{border-color:var(--red)}.key .d{border-top:2px dashed var(--ink)}
+.key i{display:inline-block;width:30px;border-top:3px solid var(--ink);vertical-align:middle;margin-right:8px}.key .r{border-color:var(--red)}.key .m{border-top-width:5px}.key .c{border-top-width:2px}.key .d{border-top:2px dashed var(--ink)}
 #strip{margin-top:14px;font-weight:500}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px 56px;align-items:start}
 .num{font-size:clamp(40px,6vw,76px);line-height:1.15;font-weight:700;color:var(--red)}
@@ -39,7 +39,18 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .cols section{border-top:2px solid var(--ink);padding-top:14px}
 ul{list-style:none;margin:0;padding:0}li{padding:12px 0;border-bottom:1px solid var(--line)}li:last-child{border:0}
 .tag{display:inline-block;font-size:13px;font-weight:500;padding:1px 9px;border-radius:4px;border:1px solid currentColor;margin-right:6px}
-.tag.go{background:var(--field);border-color:var(--field)}.tag.wait{color:var(--red)}
+.tag.active,.tag.results{background:var(--field);border-color:var(--field)}.tag.results{font-weight:700}.tag.approval,.tag.hypothesis{color:var(--red)}.tag.ended{color:var(--soft);text-decoration:line-through}
+.who{font-size:14px;color:var(--soft);margin-top:4px}
+.trend{margin-top:36px;border-top:2px solid var(--ink);padding-top:14px}
+.trend h3{margin:0}
+.plot{position:relative;margin-top:12px}.plot svg{display:block;width:100%;height:240px;overflow:visible;touch-action:pan-y}
+.plot text{font-size:13px;fill:var(--soft);font-variant-numeric:tabular-nums}.plot text.v{fill:var(--ink);font-weight:700;font-size:15px}
+.plot .g{stroke:var(--line)}.plot .l{fill:none;stroke:var(--mark);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.plot .l.x{stroke-dasharray:5 5}
+.plot circle{fill:var(--mark);stroke:var(--bg);stroke-width:2}.plot circle.f{fill:var(--bg);stroke:var(--mark)}.plot .hair{stroke:var(--soft);visibility:hidden}
+.tip{position:absolute;top:0;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:6px;font-size:14px;line-height:1.4;white-space:nowrap;pointer-events:none;visibility:hidden}.tip b{display:block;font-size:16px}
+summary{cursor:pointer;min-height:44px;padding:9px 0;font-size:14px}table{border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:4px 32px 4px 0;border-bottom:1px solid var(--line);font-weight:400}td:last-child,th:last-child{text-align:right;padding-right:0}
+.time li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px}.time time{font-weight:500}
+.old{color:var(--red);font-weight:500}
 .src a{display:inline-block;padding:4px 0;margin-right:14px}
 .jump{background:none;border:0;padding:6px 0;min-height:44px;font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:4px}
 .gap{background:var(--panel);padding:20px 24px;margin-top:32px}
@@ -55,168 +66,262 @@ ul{list-style:none;margin:0;padding:0}li{padding:12px 0;border-bottom:1px solid 
 <div class="intro"><h1>แผนที่ปัญหาไทย</h1><p>ปัญหาใหญ่ของประเทศมักเป็นเหตุและผลของกันและกัน กดที่ประเด็นใดก็ได้เพื่อดูว่าเกิดจากอะไร ส่งผลต่ออะไร และมีใครเสนอทางแก้ไว้แล้วบ้าง <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p></div>
 <div class="chains" id="chains" role="group" aria-label="ลูกโซ่ตัวอย่าง"><span>ดูลูกโซ่ตัวอย่าง</span></div>
 <div id="map"><svg aria-hidden="true"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:context-stroke;stroke:none;opacity:1"/></marker></defs><g id="edges"></g></svg></div>
-<div class="key"><span><i></i>สาเหตุที่ส่งมาถึงประเด็นที่เลือก</span><span><i class="r"></i>ผลที่ส่งต่อ</span><span><i class="d"></i>เส้นประ คือสมมติฐานที่ยังไม่มีแหล่งยืนยันตรง ๆ</span></div>
+<div class="key"><span><i></i>สาเหตุที่ส่งมาถึงประเด็นที่เลือก</span><span><i class="r"></i>ผลที่ส่งต่อ</span><span><i class="m"></i>มีตัวเลขหรืองานวิจัยวัดไว้</span><span><i class="c"></i>มีแหล่งกล่าวถึง</span><span><i class="d"></i>สมมติฐาน</span></div>
 <p id="strip" aria-live="polite"></p>
 </header>
 <main>
-<article class="band" id="detail" tabindex="-1"></article>
+<article class="band" id="detail" tabindex="-1"><p>กำลังโหลดข้อมูล…</p></article>
 <section class="band all" id="topics"><h2>ประเด็นทั้งหมด</h2>
 <div class="tools"><input id="q" type="search" placeholder="ค้นหา เช่น หนี้ น้ำท่วม โรงเรียน" aria-label="ค้นหาประเด็น"><select id="cat" aria-label="หมวด"></select><select id="st" aria-label="ความคืบหน้าของทางแก้"></select></div>
 <div id="list"></div></section>
 </main>
 <footer class="band about"><h2>อ่านข้อมูลชุดนี้อย่างไร</h2><div class="cols">
-<section><h3>ที่มาและข้อจำกัด</h3><p>รุ่นทดลอง รวบรวมด้วย AI จากข่าว รายงาน และหน้าเว็บงานวิจัยที่เปิดให้อ่านสาธารณะ ข้อมูล ณ 24 ธันวาคม 2569 ทุกตัวเลขมีลิงก์ไปยังแหล่งที่ใช้ หลายรายการอ้างผ่านข่าวหรือบทสรุป จึงควรเปิดเอกสารต้นทางก่อนนำไปอ้างต่อ</p></section>
-<section><h3>เส้นทึบกับเส้นประ</h3><p>เส้นทึบหมายถึงมีแหล่งที่กล่าวถึงความเกี่ยวข้องนั้น ไม่ได้แปลว่าพิสูจน์แล้วว่าเป็นเหตุโดยตรง เส้นประเป็นข้อสันนิษฐานของผู้รวบรวม ส่วนหัวข้อ “ช่องว่างที่เห็น” เป็นการตีความ ไม่ใช่ข้อสรุปจากแหล่งใด</p></section></div></footer>
-<script>{
-const S={
-amarin:['Amarin Spotlight 2569','https://www.amarintv.com/spotlight/sustainability/565125'],
-infq:['อินโฟเควสท์ 12 ธ.ค. 2569','https://www.infoquest.co.th/2026/692774'],
-air:['Asia News Network 22 ก.ย. 2569','https://asianews.network/?p=302742'],
-pier:['PIER Research Brief พ.ค. 2569','https://thaipublica.org/2026/05/pier-research-brief-5-2569/'],
-p247:['PIER Discussion Paper 247','https://econpapers.repec.org/RePEc:pui:dpaper:247'],
-tgh:['Think Global Health','https://www.thinkglobalhealth.org/article/tangled-problem-sugarcane-burning-thailand'],
-sei:['Stockholm Environment Institute','https://www.sei.org/features/crushing-burden-small-scale-sugar-cane-farmers-bear-the-costs-of-thailands-bioeconomy-drive/'],
-fd:['Thai PBS Policy Watch 6 พ.ค. 2569','https://policywatch.thaipbs.or.th/article/agriculture-60'],
-bot9:['ธปท. รายงานประจำปี 2567','https://www.bot.or.th/th/research-and-publications/reports/annual-report/report-2024/box09.html'],
-soc:['ภาวะสังคมไทย Q3/2569 (ThaiPublica)','https://thaipublica.org/2026/11/nesdc-thailand-social-outlook-q3-2026-household-debt-gen-y-renting/'],
-imf:['IMF Selected Issues 2025','https://www.imf.org/-/media/files/publications/selected-issues-papers/2025/english/sipea2025055.pdf'],
-bot3:['ธปท. รายงานประจำปี 2568','https://www.bot.or.th/th/research-and-publications/reports/annual-report/report-2025/box03.html'],
-pop:['SDG Move สรุปรายงานมหิดล ม.ค. 2569','https://www.sdgmove.com/2026/01/20/thailand-population-2026-low-birth-rate/'],
-ipsr:['ม.มหิดล สถานการณ์ประชากรไทย 2569','https://ipsr.mahidol.ac.th/wp-content/uploads/2026/01/612-Thai-Pop-Situation-2569-update.pdf'],
-imfa:['The Nation ต.ค. 2569','https://www.nationthailand.com/business/economy/40072138'],
-kid:['ไทยรัฐมันนี่ อ้าง TDRI ก.ค. 2567','https://www.thairath.co.th/money/economics/thai_economics/2800118'],
-eef:['กสศ. พ.ค. 2569','https://www.eef.or.th/news-220526/'],
-why:['แนวหน้า อ้างรายงาน กสศ. ม.ค. 2569','https://www.naewna.com/local/940895'],
-inter:['Thai PBS Policy Watch','https://policywatch.thaipbs.or.th/article/economy-304'],
-pisa:['Khaosod English 18 ก.ย. 2569','https://www.khaosodenglish.com/news/2026/09/18/thai-students-improve-in-pisa-2025-but-remain-below-oecd-average/'],
-skm:['The Nation 10 ก.ย. 2569','https://www.nationthailand.com/news/policy/40070867'],
-wbs:['ธนาคารโลก ก.พ. 2567','https://www.worldbank.org/en/country/thailand/publication/fostering-foundational-skills-in-thailand'],
-poor:['Thai PBS Policy Watch','https://policywatch.thaipbs.or.th/article/life-331'],
-wir:['Thai PBS Policy Watch อ้าง WIR 2026','https://policywatch.thaipbs.or.th/article/economy-210'],
-gini:['ฐานเศรษฐกิจ อ้าง สศช. ก.ย. 2568','https://www.thansettakij.com/economy/639432'],
-hy:['ThaiPublica สมุดปกขาวหาดใหญ่ พ.ค. 2569','https://thaipublica.org/2026/05/hatyai-flood-systemic-failure-analysis/'],
-wat:['กรุงเทพธุรกิจ ธ.ค. 2569','https://www.bangkokbiznews.com/economics/1265046'],
-agr:['มติชน อ้างหอการค้าไทย ต.ค. 2567','https://www.matichon.co.th/economy/news_4868228'],
-wb:['ธนาคารโลก ประเทศไทย','https://www.worldbank.org/ext/en/country/thailand'],
-wbr:['ธนาคารโลก ก.ย. 2569','https://www.worldbank.org/en/news/press-release/2026/09/03/world-bank-group-report-identifies-new-engines-for-thailand-s-next-phase-of-growth'],
-gdp:['THE STANDARD พ.ย. 2569','https://thestandard.co/thailand-gdp-q3-growth-potential/'],
-cpi:['ThaiPublica ก.พ. 2569','https://thaipublica.org/2026/02/corruption-perception-index-2025/'],
-cpw:['Thai PBS Policy Watch','https://policywatch.thaipbs.or.th/article/government-284'],
-act:['ThaiPublica 15 ปี ACT พ.ค. 2569','https://thaipublica.org/2026/05/15-years-of-act-thailand-from-watchdog-to-act-ai-why-corruption-keeps-getting-worse/'],
-road:['Hfocus พ.ย. 2569','https://www.hfocus.org/content/2026/11/40324'],
-rth:['สสส. พ.ย. 2569','https://www.thaihealth.or.th/p/1gVvcLup9'],
-rwho:['Thai PBS Policy Watch อ้าง WHO','https://policywatch.thaipbs.or.th/article/life-111'],
-sc:['เดลินิวส์ 1 ม.ค. 2569','https://www.dailynews.co.th/news/5452065/'],
-scw:['MGR Online 21 ธ.ค. 2569','https://mgronline.com/crime/detail/9690000119816'],
-scl:['ธปท. พ.ค. 2568','https://www.bot.or.th/th/research-and-publications/articles-and-publications/articles/article-20250513.html']};
-const ST={law:['รอประกาศใช้','wait'],go:['กำลังทำ','go'],pilot:['ทดลองแล้ว','go'],idea:['ข้อเสนอ','']};
-// w = ตำแหน่งจอกว้าง, m = ตำแหน่งมือถือ (ร้อยละ)
-const T=[
-{id:'pm25',n:'ฝุ่น PM2.5',c:'สิ่งแวดล้อม',w:[79,9],m:[18,55],num:'38.6',cap:'ไมโครกรัมต่อลูกบาศก์เมตร ค่าเฉลี่ยภาคเหนือ ม.ค.–พ.ค. 2569 เพิ่มจาก 35.6',s:'ภาคเหนือปีนี้ฝุ่นหนาขึ้นและจุดความร้อนเพิ่มจาก 55,989 เป็น 90,282 จุด พื้นที่เผาไหม้ราว 70% อยู่ในป่าอนุรักษ์และป่าสงวน จึงไม่ใช่เรื่องของไร่นาอย่างเดียว',r:['amarin'],
- a:[['law','ร่าง พ.ร.บ.บริหารจัดการเพื่ออากาศสะอาด รัฐสภาเห็นชอบแล้ว 30 พ.ย. 2569 ข่าวล่าสุดที่พบ (12 ธ.ค.) ระบุว่ายังรอลงพระปรมาภิไธยและประกาศในราชกิจจานุเบกษา',['infq']],['go','แผนตรวจปล่องระบาย 989 ปล่องใน 489 โรงงาน ช่วง พ.ย. 2569–มี.ค. 2570',['amarin']],['go','ห้องปลอดฝุ่น 2,275 ห้องใน 10 จังหวัดเสี่ยง',['amarin']]],
- e:[['ธนาคารโลกประเมินต้นทุนจากฝุ่น PM2.5 ราว 3.89% ของ GDP ตามที่บทความอ้าง',['air']]],g:'กฎหมายใหม่ต้องมีกฎหมายลำดับรองราว 80 เรื่อง และมีข้อกังวลว่าจะไม่ทันฤดูเผาปี 2570'},
-{id:'burning',n:'การเผาในไร่นา',c:'สิ่งแวดล้อม',w:[56,9],m:[18,39],num:'45%',cap:'ของจุดความร้อนในพื้นที่เกษตรปี 2568 มาจากนาข้าว',s:'การเผาเร็วและถูกที่สุดเมื่อเวลา น้ำ และเครื่องจักรมีจำกัด ส่วนประโยชน์ของการไม่เผามาทีหลัง ด้านอ้อยดีขึ้นมาก โดยอ้อยเผาที่เข้าโรงงานปี 2568/69 เหลือ 3.8%',r:['pier','amarin'],
- a:[['pilot','อุดหนุนค่าเช่าเครื่องจักรและค่าขนส่งฟาง ลดการเผาในแปลงได้ถึง 30% ในการทดลองภาคสนาม',['pier']],['pilot','รางวัลแบบลอตเตอรี่ ลดการเผาได้มากที่สุดในสามรูปแบบที่เปรียบเทียบ',['pier']],['idea','สร้างตลาดรับซื้อเศษวัสดุ และใช้ภาพดาวเทียมตรวจแปลงที่รับเงินอุดหนุน',['pier']]],
- e:[['การทดลองกับชาวนารายย่อยพบว่าเงินอุดหนุนชั่วคราวลดการเผาได้ทั้งระหว่างและหลังโครงการ',['p247']],['งานสามชิ้นทดลองกับเกษตรกร 200, 299 และ 1,024 ราย',['pier']]],g:'มีผลทดลองที่ใช้ได้แล้ว แต่ยังไม่พบข้อมูลว่าถูกขยายเป็นมาตรการระดับประเทศ'},
-{id:'farmdebt',n:'หนี้เกษตรกร',c:'เศรษฐกิจ',w:[33,9],m:[18,23],num:'90%',cap:'ของเกษตรกรมีหนี้ และค่ากลางของหนี้เพิ่มจาก 200,000 เป็น 250,000 บาทในช่วงปี 2560–2568',s:'กว่า 52% มีแนวโน้มปิดหนี้ไม่ทันอายุ 70 ปี และลูกหนี้ที่จ่ายได้เพียงดอกเบี้ยเพิ่มจาก 20% เป็นกว่า 40%',r:['fd'],
- a:[['pilot','ให้เงินที่ชำระตัดเงินต้นตั้งแต่บาทแรก โดยรัฐช่วยดอกเบี้ย จูงใจให้เกษตรกร 49% ชำระต่อเนื่อง',['fd']],['pilot','สลาก “ชำระดีมีโชค” และธนาคารใกล้บ้าน ทดลองกับลูกหนี้กว่า 14,400 ราย ช่วยให้จ่ายบ่อยขึ้นแต่ไม่ลดเงินต้น',['bot9','fd']],['idea','แยกมาตรการตามกลุ่มลูกหนี้ และพิจารณาตัดหนี้สูญให้ผู้สูงอายุที่ไม่มีสินทรัพย์',['fd']]],
- e:[['งาน PIER ร่วมกับ ธ.ก.ส. พบว่าการพักหนี้ระยะสั้นที่ครอบคลุมราว 45% ของลูกหนี้ บั่นทอนแรงจูงใจในการชำระ',['fd']]],g:'ข้อเสนอเน้นวิธีชำระหนี้ ขณะที่รายได้ต่ำและความเสี่ยงจากภัยพิบัติยังต้องใช้มาตรการอีกชุด'},
-{id:'hhdebt',n:'หนี้ครัวเรือน',c:'เศรษฐกิจ',w:[53,40],m:[53,24],num:'85.2%',cap:'ของ GDP หรือ 16.43 ล้านล้านบาท ในไตรมาส 2 ปี 2569',s:'สัดส่วนหนี้ลดลง แต่หนี้เสียในเครดิตบูโรกลับเพิ่มเป็น 9.85% ของสินเชื่อรวม จาก 9.20% ในไตรมาสก่อน',r:['soc'],
- a:[['go','“ปิดหนี้ไว ไปต่อได้” เริ่ม 5 ม.ค. 2569 ซื้อหนี้เสียของรายย่อยที่มียอดรวมไม่เกิน 100,000 บาทมาปรับลดหรือให้ผ่อนไม่เกิน 3 ปี',['bot3']],['idea','จำกัดภาระผ่อนรวมต่อรายได้ (DSTI) และสร้างกระบวนการล้มละลายส่วนบุคคลที่ง่ายขึ้น',['imf']]],
- e:[['IMF พบว่าผู้มีหนี้ใช้รายได้ต่อเดือนเกินครึ่งไปกับการชำระหนี้ ข้อมูลไตรมาส 3 ปี 2565',['imf']]],g:'ยังไม่พบตัวเลขผลลัพธ์ล่าสุดว่าโครงการปิดหนี้ช่วยได้กี่ราย และกลับมาเป็นหนี้ซ้ำเท่าใด'},
-{id:'aging',n:'เกิดน้อย สูงวัย',c:'คนและการศึกษา',w:[27,35],m:[50,6],num:'416,574',cap:'เด็กเกิดในปี 2568 น้อยกว่าผู้เสียชีวิตซึ่งมี 559,684 คน',s:'ประชากรลดลงต่อเนื่องเป็นปีที่ 5 และหากอัตราเกิดลดลงใกล้เกาหลีใต้ คนวัยแรงงานอาจลดจากราว 41 ล้านคนในปี 2568 เหลือราว 38.5 ล้านคนในปี 2578',r:['ipsr','pop'],
- a:[['idea','ดึงแรงงานทักษะจากต่างประเทศ ปรับอายุเกษียณตามลักษณะงาน และลงทุนตั้งแต่ปฐมวัย',['pop']],['idea','จัดบริการดูแลเด็กที่จ่ายไหว แบ่งวันลาเลี้ยงลูกให้สมดุล และขยายบำนาญถึงแรงงานนอกระบบ',['imfa']]],
- e:[['TDRI ชี้ว่าต้นทุนเลี้ยงลูกและความคาดหวังของพ่อแม่ทำให้บางคู่เลือกไม่มีลูก',['kid']]],g:'สิ่งที่พบยังเป็นข้อเสนอเป็นส่วนใหญ่ ควรค้นเพิ่มว่ามาตรการสนับสนุนการมีลูกที่ใช้อยู่ได้ผลเพียงใด'},
-{id:'dropout',n:'เด็กหลุดระบบ',c:'คนและการศึกษา',w:[45,68],m:[80,56],num:'603,095',cap:'คน อายุ 3–18 ปี อยู่นอกระบบการศึกษา ลดจาก 1,025,514 คนเมื่อ ธ.ค. 2566',s:'เป็นประเด็นที่ตัวเลขดีขึ้นชัดเจน แต่ยังมีเยาวชนอายุ 16–20 ปีอีก 594,277 คนที่ไม่ได้เรียน ทำงาน หรือฝึกอบรม',r:['eef'],
- a:[['go','Thailand Zero Dropout Plus เชื่อมฐานข้อมูล ค้นหาและส่งเด็กเป็นรายคนกลับสู่การเรียนที่ยืดหยุ่น',['eef']]],
- e:[['รายงาน กสศ. พบความยากจนเป็นสาเหตุอันดับหนึ่ง 46.7% รองลงมาคือปัญหาครอบครัว 16.4%',['why']]],g:'ควรติดตามต่อว่าเด็กที่กลับมาแล้วเรียนจบหรือมีงานทำหรือไม่ ไม่ใช่นับเฉพาะจำนวนที่กลับเข้าระบบ'},
-{id:'learning',n:'ทักษะพื้นฐานอ่อน',c:'คนและการศึกษา',w:[69,66],m:[78,72],num:'41%',cap:'ของนักเรียนไทยอ่านได้ถึงระดับพื้นฐานใน PISA 2025 เทียบกับ 69% ของค่าเฉลี่ย OECD',s:'คะแนนดีขึ้นจากปี 2022 ทั้งสามวิชา แต่ยังต่ำกว่าค่าเฉลี่ย OECD และ 36.9% ของนักเรียนไม่ถึงระดับพื้นฐานเลยสักวิชา',r:['pisa','skm'],
- a:[['go','Thailand Future SkillMap งบ 4.5 พันล้านบาท ปี 2569–2574 จับคู่ทักษะแรงงานกับตลาดงาน',['skm']],['idea','ตั้งกรอบมาตรฐานทักษะพื้นฐาน พัฒนาครูจากการสังเกตในห้องเรียน และให้บัญชีการเรียนรู้รายบุคคล',['wbs']]],
- e:[['ธนาคารโลกและ กสศ. พบว่าคนอายุ 15–64 ปี 64.7% อ่านไม่ถึงเกณฑ์พื้นฐาน และ 74.1% ขาดทักษะดิจิทัล',['wbs']]],g:'SkillMap เน้นวัยทำงาน ส่วนการอ่านและคณิตของเด็กต้องมีมาตรการที่ลงไปถึงห้องเรียน'},
-{id:'inequality',n:'ยากจน เหลื่อมล้ำ',c:'เศรษฐกิจ',w:[21,67],m:[84,41],num:'3.43 ล้าน',cap:'คนอยู่ใต้เส้นความยากจนในปี 2567 คิดเป็น 4.89% เพิ่มจาก 3.41% ในปี 2566',s:'คนรายได้สูงสุด 10% ได้รายได้ราว 52% ของประเทศ ส่วนครึ่งล่างได้ 11% ขณะที่จีนีด้านรายจ่ายลดลงเล็กน้อยเป็น 0.333 ภาพจึงต่างกันตามตัวชี้วัด',r:['poor','wir','gini'],
- a:[['idea','ปฏิรูปภาษีให้ครอบคลุมความมั่งคั่งและทรัพย์สิน พร้อมดึงเศรษฐกิจนอกระบบเข้าระบบ',['gini']],['idea','ใช้ที่ดินรัฐทำที่อยู่อาศัยราคาจ่ายไหว และทำฐานข้อมูลคนจนเมือง',['poor']]],
- e:[['World Inequality Report 2026 พบช่องว่างรายได้ระหว่างกลุ่มบนกับกลุ่มล่างกว้างขึ้นในช่วงปี 2557–2567',['wir']]],g:'ควรหาหลักฐานเพิ่มว่าสวัสดิการที่มีอยู่ช่วยคนพ้นความยากจนได้นานแค่ไหน'},
-{id:'flood',n:'น้ำท่วม ภัยพิบัติ',c:'สิ่งแวดล้อม',w:[10,9],m:[17,6],num:'15%',cap:'ของประชาชนในเหตุน้ำท่วมหาดใหญ่ พ.ย. 2568 ไม่ได้รับการแจ้งเตือนเลย',s:'รายงานถอดบทเรียนชี้ว่าการพยากรณ์คลาดเคลื่อน ไม่มีศูนย์สั่งการเดียว ไฟฟ้าและการสื่อสารล่ม และผังเมืองไม่สอดคล้องกับทางน้ำ',r:['hy'],
- a:[['idea','ตั้งศูนย์บัญชาการร่วม เตือนภัยให้ชัดถึงระดับตำบล ปรับผังเมืองตามผังน้ำ และทำเมืองฟองน้ำ',['hy']],['law','ปรับปรุงชลประทานเจ้าพระยาฝั่งตะวันออกตอนล่าง 95,000 ล้านบาท ผ่านอนุกรรมการแล้ว รอเสนอ กนช.',['wat']]],
- e:[['สมุดปกขาวหาดใหญ่โดยคณะกรรมการภายใต้ วช. จัดข้อเสนอเป็นระยะ 1 ปี 4 ปี และเกิน 5 ปี ถึง 8 หน่วยงาน',['hy']]],g:'ควรติดตามเป็นรายหน่วยงานว่าข้อเสนอระยะ 1 ปีทำไปแล้วกี่ข้อ',tagfix:'รออนุมัติ'},
-{id:'corruption',n:'คอร์รัปชัน',c:'รัฐและความปลอดภัย',w:[60,92],m:[84,87],num:'33/100',cap:'คะแนนดัชนีการรับรู้การทุจริตปี 2568 อันดับ 116 จาก 182 ประเทศ',s:'คะแนนลดจาก 34 ในปีก่อน ดัชนีนี้วัดการรับรู้ของผู้เชี่ยวชาญและภาคธุรกิจ ไม่ใช่จำนวนคดีทุจริต',r:['cpi'],
- a:[['go','ข้อตกลงคุณธรรมให้คนนอกร่วมสังเกตการณ์จัดซื้อจัดจ้าง องค์กร ACT ระบุว่าช่วยประหยัดได้กว่า 80,000 ล้านบาทใน 10 ปี',['act']],['go','ACT Ai เปิดให้ค้นข้อมูลจัดซื้อจัดจ้างกว่า 40 ล้านรายการ',['act']],['idea','คุ้มครองผู้แจ้งเบาะแส เปิดข้อมูลรัฐ และออกกฎหมายลดโทษให้ผู้ที่สารภาพและให้ข้อมูล',['cpw','act']]],
- e:[['การวิเคราะห์ดัชนีปีนี้พบว่าคะแนนย่อยด้านการแข่งขันของ IMD ลดลง 10 คะแนน',['cpw']]],g:'ตัวเลขเงินที่ประหยัดได้มาจากผู้ดำเนินโครงการเอง และบทความไม่ได้อธิบายวิธีคำนวณ'},
-{id:'growth',n:'เศรษฐกิจโตช้า',c:'เศรษฐกิจ',w:[90,40],m:[50,93],num:'2.5%',cap:'คาดการณ์การเติบโตปี 2569 โดยสภาพัฒน์ ต่ำกว่าศักยภาพที่ประเมินไว้ 2.7–2.8%',s:'ไตรมาส 3 ขยายตัว 2.9% แต่การเติบโตกระจุกในการส่งออกและการลงทุนกลุ่ม AI กับศูนย์ข้อมูล ธนาคารโลกประเมินว่าต้องโต 5.4% ต่อหัวต่อปีจึงจะเป็นประเทศรายได้สูงในปี 2580',r:['gdp','wbr'],
- a:[['idea','ยกระดับสู่กิจกรรมมูลค่าสูง เปิดการแข่งขัน เพิ่มแหล่งทุนให้ SME และพัฒนาเมืองรอง',['wbr']],['idea','ปรับกฎระเบียบ เปิดเสรีการค้า และเพิ่มผลิตภาพแรงงาน',['gdp']]],
- e:[['รายงาน Building Thailand’s Future Today ของธนาคารโลกเสนอห้าอุตสาหกรรมแห่งอนาคต',['wbr']]],g:'เป็นปลายทางของหลายเส้นในแผนที่ การแก้เฉพาะตัวเลขการเติบโตจึงอาจไม่แตะต้นเหตุ'},
-{id:'road',n:'ตายบนถนน',c:'รัฐและความปลอดภัย',w:[86,88],m:[17,76],num:'16,078',cap:'คนเสียชีวิตบนถนนในปี 2568 หรือราว 44 คนต่อวัน',s:'ลดลง 8% จากปีก่อน แต่อัตราราว 24 คนต่อแสนประชากรยังเป็นสองเท่าของเป้าหมายไม่เกิน 12 คนภายในปี 2570',r:['road'],
- a:[['idea','หมวกนิรภัยมาตรฐาน UN ราคาไม่เกิน 700 บาท',['road','rth']],['idea','ใบขับขี่แบบลำดับขั้น ซึ่งกรมการขนส่งทางบกกำลังพิจารณา',['road']],['go','เครือข่าย ศปถ. คมนาคม และ สสส. ผลักดันสี่เรื่อง คือกลไกพื้นที่ รถนักเรียน มาตรฐานรถ และการบังคับใช้กฎหมาย',['rth']]],
- e:[['WHO ประเมินความเสียหายทางเศรษฐกิจราว 5 แสนล้านบาทต่อปี ตามที่ Policy Watch อ้าง',['rwho']]],g:'เหลือเวลาอีกราวหนึ่งปี เป้าหมายปี 2570 ต้องการการลดลงที่เร็วกว่า 8% ต่อปีมาก'},
-{id:'scam',n:'หลอกลวงออนไลน์',c:'รัฐและความปลอดภัย',w:[9,45],m:[83,7],num:'2 หมื่นล้าน',cap:'บาท ความเสียหายที่รับแจ้งในปี 2568 จาก 317,000 เคส',s:'ความเสียหายปี 2568 ลดจากปีก่อนราว 1 หมื่นล้านบาท แต่สัปดาห์ 13–19 ธ.ค. 2569 สัปดาห์เดียวยังเสียหายกว่า 783 ล้านบาท',r:['sc','scw'],
- a:[['go','พ.ร.ก. ที่มีผลตั้งแต่ 13 เม.ย. 2568 ให้ธนาคาร ค่ายมือถือ และแพลตฟอร์มร่วมชดเชย หากละเลยมาตรฐาน',['scl']],['go','อายัดเงินคืนเหยื่อได้ 30–40% และคืนแล้วกว่า 300 ล้านบาท ตามข้อมูลต้นปี 2569',['sc']]],
- e:[['ธปท. พบว่าความเสียหายจากแอปดูดเงินแทบหมดไป แต่การถูกหลอกให้โอนเองยังสูง',['scl']]],g:'ยังไม่พบข้อมูลเปิดว่ามีผู้เสียหายกี่รายที่ได้รับชดเชยตามหลักร่วมรับผิดชอบ'}];
-// [จาก, ไป, มีแหล่ง?, คำอธิบาย, แหล่ง, ความโค้ง]
-const E=[
-['flood','farmdebt',0,'น้ำท่วมปี 2567 ทำให้ภาคเกษตรเสียหายราว 2.75 หมื่นล้านบาท รายได้ที่หายไปน่าจะทำให้ต้องกู้เพิ่ม แต่ยังไม่พบงานที่วัดตรง ๆ',['agr'],0],
-['flood','hhdebt',1,'ผู้ประสบอุทกภัยราว 2.55 ล้านครัวเรือนขอความช่วยเหลือ และสภาพัฒน์เตือนให้ระวังการก่อหนี้ใหม่',['soc'],-.12],
-['flood','growth',1,'น้ำท่วมใหญ่ปี 2554 สร้างความเสียหายเท่ากับ 12.6% ของ GDP',['wb'],.02],
-['farmdebt','burning',1,'รายงานระบุว่าเกษตรกรใช้การเผาเป็นวิธีระยะสั้นเพื่อเลี่ยงการเป็นหนี้เพิ่ม และถูกกดดันให้เร่งผลิตเพื่อชำระหนี้',['tgh','sei'],0],
-['farmdebt','hhdebt',0,'หนี้เกษตรกรเป็นส่วนหนึ่งของภาระหนี้ครัวเรือนไทย แต่ยังไม่พบตัวเลขว่าดันยอดรวมขึ้นเท่าใด',['fd'],0],
-['burning','pm25',1,'ปีที่จุดความร้อนในภาคเหนือเพิ่มเป็น 90,282 จุด ค่าฝุ่นเฉลี่ยก็สูงขึ้นด้วย ทั้งนี้พื้นที่เผาส่วนใหญ่อยู่ในป่า',['amarin','pier'],0],
-['pm25','growth',1,'ต้นทุนสุขภาพและแรงงานที่ทำงานได้น้อยลงคิดเป็นราว 3.89% ของ GDP',['air'],0],
-['aging','growth',1,'ธนาคารโลกระบุว่าสังคมสูงวัยเป็นหนึ่งในเหตุที่เศรษฐกิจโตเฉลี่ยเพียงราว 2.4% ตั้งแต่ปี 2564',['wb'],-.16],
-['aging','farmdebt',1,'ลูกหนี้เกษตรกรอายุเฉลี่ย 57–61 ปี และเกินครึ่งมีแนวโน้มปิดหนี้ไม่ทันอายุ 70 ปี',['fd'],0],
-['aging','scam',1,'ผู้เสียหายอายุ 60 ปีขึ้นไปเป็นกลุ่มเปราะบาง เสียหายเฉลี่ยราว 500,000 บาทต่อคน',['sc'],0],
-['scam','hhdebt',0,'เงินออมที่หายไปอาจทำให้ครอบครัวต้องกู้ แต่ยังไม่พบข้อมูลที่วัดความเชื่อมโยงนี้',['sc'],.1],
-['hhdebt','growth',1,'ธนาคารโลกจัดหนี้ครัวเรือนสูงเป็นข้อจำกัดเชิงโครงสร้าง เพราะรายได้จำนวนมากไปอยู่กับการชำระหนี้',['wb','imf'],-.1],
-['growth','hhdebt',1,'IMF ระบุว่ารายได้ที่โตช้าทำให้หนี้ยังค้างอยู่สูง จึงเป็นวงจรย้อนกลับ',['imf'],-.1],
-['hhdebt','dropout',1,'รายได้ที่ต้องใช้ชำระหนี้ทำให้ครอบครัวลดค่าใช้จ่ายด้านการศึกษาของลูกหลาน',['inter'],0],
-['hhdebt','aging',0,'ต้นทุนเลี้ยงลูกที่สูงทำให้บางคู่เลือกไม่มีลูก ภาระหนี้น่าจะซ้ำเติม แต่แหล่งไม่ได้กล่าวถึงหนี้โดยตรง',['kid'],0],
-['inequality','dropout',1,'ความยากจนเป็นสาเหตุอันดับหนึ่งของการหลุดจากระบบ คิดเป็น 46.7%',['why'],0],
-['dropout','learning',0,'การเรียนไม่จบน่าจะทำให้ขาดทักษะพื้นฐาน แต่ปัญหาทักษะเกิดกับเด็กที่อยู่ในโรงเรียนด้วย',['eef','pisa'],0],
-['learning','inequality',0,'คนที่ขาดทักษะเสียโอกาสด้านรายได้ จึงอาจส่งต่อความยากจนข้ามรุ่น',['wbs'],.28],
-['learning','growth',1,'ทักษะการอ่านและดิจิทัลที่ต่ำมีต้นทุนราว 3.3 ล้านล้านบาท หรือ 20.1% ของ GDP ปี 2565',['wbs'],0],
-['corruption','growth',1,'คอร์รัปชันเพิ่มต้นทุนธุรกิจ บิดเบือนการแข่งขัน และลดความเชื่อมั่นของนักลงทุน',['cpw'],.12],
-['road','growth',1,'การเสียชีวิต พิการ และทรัพย์สินเสียหายมีมูลค่าราว 5 แสนล้านบาทต่อปี',['rwho'],0]];
-const C=[['จากน้ำท่วมถึงฝุ่น',['flood','farmdebt','burning','pm25','growth']],['วงจรหนี้กับเศรษฐกิจ',['hhdebt','growth','hhdebt']],['ความจนข้ามรุ่น',['inequality','dropout','learning','inequality']]];
-const $=i=>document.getElementById(i),by=Object.fromEntries(T.map(t=>[t.id,t]));
-let sel='hhdebt',chain=-1;
-const src=k=>`<div class="src">${k.map(x=>`<a href="${S[x][1]}" target="_blank" rel="noopener">${S[x][0]}</a>`).join('')}</div>`;
-const map=$('map');
-T.forEach(t=>{const b=document.createElement('button');b.className='node';b.id='n-'+t.id;b.textContent=t.n;b.onclick=()=>go(t.id,false);map.append(b)});
-$('chains').insertAdjacentHTML('beforeend',C.map((c,i)=>`<button class="pill" id="c${i}" aria-pressed="false">${c[0]}</button>`).join(''));
-C.forEach((c,i)=>$('c'+i).onclick=()=>{chain=chain===i?-1:i;draw()});
-function draw(){
- const W=map.clientWidth,H=map.clientHeight,k=W<700?'m':'w';
- T.forEach(t=>{const n=$('n-'+t.id);n.style.left=t[k][0]+'%';n.style.top=t[k][1]+'%'});
- const box=Object.fromEntries(T.map(t=>{const n=$('n-'+t.id);return[t.id,[t[k][0]*W/100,t[k][1]*H/100,n.offsetWidth/2+4,n.offsetHeight/2+4]]}));
- const p=chain<0?null:C[chain][1],inP=e=>p&&p.some((x,i)=>x===e[0]&&p[i+1]===e[1]);
- const cut=([x,y,w,h],dx,dy)=>{const s=Math.min(w/(Math.abs(dx)||1e-6),h/(Math.abs(dy)||1e-6));return[x+dx*s,y+dy*s]};
- $('edges').innerHTML=E.map(e=>{const a=box[e[0]],b=box[e[1]],dx=b[0]-a[0],dy=b[1]-a[1],cx=(a[0]+b[0])/2-dy*e[5],cy=(a[1]+b[1])/2+dx*e[5];
-  const s=cut(a,cx-a[0],cy-a[1]),t=cut(b,cx-b[0],cy-b[1]);
-  const c=p?(inP(e)?'out':''):e[0]===sel?'out':e[1]===sel?'in':'';
-  return`<path class="${c} ${e[2]?'':'h'}" marker-end="url(#a)" d="M${s}Q${cx},${cy} ${t}"/>`}).join('');
- map.classList.add('on');
- T.forEach(t=>{const n=$('n-'+t.id),s=p?p.includes(t.id):t.id===sel;n.classList.toggle('sel',s);n.setAttribute('aria-pressed',s);n.classList.toggle('near',!p&&E.some(e=>(e[0]===sel&&e[1]===t.id)||(e[1]===sel&&e[0]===t.id)))});
- C.forEach((c,i)=>$('c'+i).setAttribute('aria-pressed',i===chain));
- $('strip').innerHTML=p?p.map(x=>by[x].n).join(' → '):`${by[sel].n} มีสาเหตุในแผนที่ ${E.filter(e=>e[1]===sel).length} เส้น และส่งผลต่อ ${E.filter(e=>e[0]===sel).length} เส้น <a href="#${sel}" id="more">อ่านรายละเอียด</a>`;
- const m=$('more');if(m)m.onclick=ev=>{ev.preventDefault();$('detail').scrollIntoView()};
+<section><h3>ที่มาและข้อจำกัด</h3><p>รุ่นทดลอง รวบรวมด้วย AI จากข่าว รายงาน และงานวิจัยที่เปิดให้อ่านสาธารณะ ทุกตัวเลขมีลิงก์ไปยังแหล่งที่ใช้ แหล่งที่มีป้าย “ต้นทาง” คือหน่วยงานหรือผู้วิจัยเผยแพร่เอง นอกนั้นเป็นข่าวหรือบทสรุปที่อ้างต่อ จึงควรเปิดเอกสารต้นทางก่อนนำไปใช้</p></section>
+<section><h3>ระดับหลักฐานของเส้น</h3><p>เส้นหนาหมายถึงมีตัวเลขหรืองานวิจัยวัดความสัมพันธ์ไว้ เส้นบางหมายถึงมีแหล่งกล่าวถึง เส้นประเป็นข้อสันนิษฐานของผู้รวบรวม ไม่มีเส้นใดแปลว่าพิสูจน์แล้วว่าเป็นเหตุเดียว ส่วน “ช่องว่างที่เห็น” เป็นการตีความ</p></section>
+<section><h3>พบข้อมูลผิดหรือเก่า</h3><p><a href="https://github.com/wasitthaphon/Klang-Thai/issues/new" target="_blank" rel="noopener">แจ้งแก้ไขบน GitHub</a> พร้อมลิงก์แหล่งที่ถูกต้อง</p></section></div></footer>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const STATUS = { proposal: 'ข้อเสนอ', pilot: 'ทดลองแล้ว', approval: 'รออนุมัติหรือประกาศใช้', active: 'กำลังทำ', results: 'มีผลลัพธ์ที่วัดได้', ended: 'สิ้นสุดแล้ว' };
+const EVIDENCE = { measured: 'มีตัวเลขหรืองานวิจัยวัดไว้', cited: 'มีแหล่งกล่าวถึง', hypothesis: 'สมมติฐาน' };
+const MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const DEFAULT_TOPIC = 'hhdebt';
+const STALE_DAYS = 90;
+
+async function load(path) {
+  const res = await fetch(`data/${path}`);
+  if (!res.ok) throw new Error(`${path}: ${res.status}`);
+  return res.json();
 }
-function links(d){const o=d?1:0,L=E.filter(e=>e[o]===sel);
- return L.length?`<ul>${L.map(e=>`<li><button class="jump" data-t="${e[1-o]}">${by[e[1-o]].n}</button><div><span class="tag ${e[2]?'':'wait'}">${e[2]?'มีแหล่งกล่าวถึง':'สมมติฐาน'}</span>${e[3]}</div>${src(e[4])}</li>`).join('')}</ul>`:'<p class="cap">ยังไม่ได้ใส่ประเด็นที่เกี่ยวข้องในรุ่นนี้</p>'}
-function detail(){const t=by[sel];
- $('detail').innerHTML=`<div class="head"><div><div class="num">${t.num}</div><p class="cap">${t.cap}</p></div><div><h2>${t.n}</h2><p class="meta">หมวด${t.c}</p><p class="sum">${t.s}</p>${src(t.r)}</div></div>
- <div class="cols"><section><h3>ทางแก้ที่มีอยู่แล้ว</h3><ul>${t.a.map(a=>`<li><span class="tag ${ST[a[0]][1]}">${a[0]==='law'&&t.tagfix||ST[a[0]][0]}</span>${a[1]}${src(a[2])}</li>`).join('')}</ul></section>
- <section><h3>งานวิจัยและหลักฐาน</h3><ul>${t.e.map(a=>`<li>${a[0]}${src(a[1])}</li>`).join('')}</ul></section>
- <section><h3>เกิดจากอะไร</h3>${links(1)}</section><section><h3>ส่งผลต่ออะไร</h3>${links(0)}</section></div>
- <div class="gap"><h3>ช่องว่างที่เห็น</h3><p>${t.g}</p></div>`;
- $('detail').querySelectorAll('.jump').forEach(b=>b.onclick=()=>go(b.dataset.t,true))}
-function show(id,scroll){sel=id;chain=-1;draw();detail();if(scroll){$('detail').scrollIntoView();$('detail').focus({preventScroll:true})}}
-function go(id,scroll){show(id,scroll);try{history.replaceState(null,'','#'+id)}catch{}}
-$('cat').innerHTML='<option value="">ทุกหมวด</option>'+[...new Set(T.map(t=>t.c))].map(c=>`<option>${c}</option>`).join('');
-$('st').innerHTML='<option value="">ทางแก้ทุกสถานะ</option><option value="law">มีเรื่องรออนุมัติหรือรอประกาศ</option><option value="go">มีเรื่องที่กำลังทำ</option><option value="pilot">มีผลการทดลอง</option><option value="only">มีแต่ข้อเสนอ</option>';
-function list(){const q=$('q').value.trim().toLowerCase(),c=$('cat').value,s=$('st').value;
- const L=T.filter(t=>(!c||t.c===c)&&(!s||(s==='only'?t.a.every(a=>a[0]==='idea'):t.a.some(a=>a[0]===s)))&&(!q||JSON.stringify([t.n,t.c,t.cap,t.s,t.a,t.e]).toLowerCase().includes(q)));
- $('list').innerHTML=L.map(t=>`<button class="row" data-t="${t.id}"><b>${t.n}</b><span>${t.num} ${t.cap}</span><span class="meta">ทางแก้ ${t.a.length} รายการ เชื่อมกับ ${new Set(E.filter(e=>e[0]===t.id||e[1]===t.id).map(e=>e[0]===t.id?e[1]:e[0])).size} ประเด็น</span></button>`).join('')||'<p>ไม่พบประเด็นที่ตรงกัน ลองใช้คำอื่นหรือล้างตัวกรอง</p>';
- $('list').querySelectorAll('.row').forEach(b=>b.onclick=()=>go(b.dataset.t,true))}
-['q','cat','st'].forEach(i=>$(i).addEventListener('input',list));
-const fromHash=()=>{const h=location.hash.slice(1);show(by[h]?h:'hhdebt',false)};
-addEventListener('hashchange',fromHash);fromHash();list();
-const ro=new ResizeObserver(draw);ro.observe(map);document.fonts?.ready.then(draw);
-}</script></body></html>
+
+function thaiDate(iso) {
+  const [y, m, d] = iso.split('-');
+  return [d && Number(d), m && MONTHS[m - 1], y].filter(Boolean).join(' ');
+}
+
+function daysSince(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return (Date.now() - new Date(y - 543, m - 1, d)) / 864e5;
+}
+
+function start(index, sources, links, topics) {
+  const byId = Object.fromEntries(topics.map((t) => [t.id, t]));
+  const chains = index.chains;
+  const map = $('map');
+  let selected = DEFAULT_TOPIC;
+  let chain = -1;
+
+  const srcHtml = (keys) => `<div class="src">${keys.map((k) =>
+    `<a href="${esc(sources[k].url)}" target="_blank" rel="noopener">${esc(sources[k].name)}${sources[k].primary ? ' (ต้นทาง)' : ''}</a>`).join('')}</div>`;
+
+  for (const t of topics) {
+    const b = document.createElement('button');
+    b.className = 'node';
+    b.id = `n-${t.id}`;
+    b.textContent = t.name;
+    b.onclick = () => go(t.id, false);
+    map.append(b);
+  }
+  $('chains').insertAdjacentHTML('beforeend', chains.map((c, i) => `<button class="pill" id="c${i}" aria-pressed="false">${esc(c.name)}</button>`).join(''));
+  chains.forEach((c, i) => { $(`c${i}`).onclick = () => { chain = chain === i ? -1 : i; drawMap(); }; });
+
+  function drawMap() {
+    const W = map.clientWidth;
+    const H = map.clientHeight;
+    const layout = W < 700 ? 'mobile' : 'wide';
+    const path = chain < 0 ? null : chains[chain].path;
+    const box = {};
+    for (const t of topics) {
+      const n = $(`n-${t.id}`);
+      const [x, y] = t.position[layout];
+      n.style.left = `${x}%`;
+      n.style.top = `${y}%`;
+      box[t.id] = [x * W / 100, y * H / 100, n.offsetWidth / 2 + 4, n.offsetHeight / 2 + 4];
+    }
+    // จุดที่เส้นออกจากขอบกล่อง
+    const edgeOf = ([x, y, w, h], dx, dy) => {
+      const s = Math.min(w / (Math.abs(dx) || 1e-6), h / (Math.abs(dy) || 1e-6));
+      return [x + dx * s, y + dy * s];
+    };
+    $('edges').innerHTML = links.map((l) => {
+      const a = box[l.from];
+      const b = box[l.to];
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      const cx = (a[0] + b[0]) / 2 - dy * l.bend;
+      const cy = (a[1] + b[1]) / 2 + dx * l.bend;
+      const from = edgeOf(a, cx - a[0], cy - a[1]);
+      const to = edgeOf(b, cx - b[0], cy - b[1]);
+      const inPath = path?.some((id, i) => id === l.from && path[i + 1] === l.to);
+      const side = path ? (inPath ? 'out' : '') : l.from === selected ? 'out' : l.to === selected ? 'in' : '';
+      return `<path class="${side} ${l.evidence}" marker-end="url(#a)" d="M${from}Q${cx},${cy} ${to}"/>`;
+    }).join('');
+    map.classList.add('on');
+    for (const t of topics) {
+      const n = $(`n-${t.id}`);
+      const on = path ? path.includes(t.id) : t.id === selected;
+      n.classList.toggle('sel', on);
+      n.setAttribute('aria-pressed', on);
+      n.classList.toggle('near', !path && links.some((l) => (l.from === selected && l.to === t.id) || (l.to === selected && l.from === t.id)));
+    }
+    chains.forEach((c, i) => $(`c${i}`).setAttribute('aria-pressed', i === chain));
+    $('strip').innerHTML = path
+      ? path.map((id) => esc(byId[id].name)).join(' → ')
+      : `${esc(byId[selected].name)} มีสาเหตุในแผนที่ ${links.filter((l) => l.to === selected).length} เส้น และส่งผลต่อ ${links.filter((l) => l.from === selected).length} เส้น <a href="#${selected}" id="more">อ่านรายละเอียด</a>`;
+    if (!path) $('more').onclick = (e) => { e.preventDefault(); $('detail').scrollIntoView(); };
+  }
+
+  function linksHtml(end) {
+    const other = end === 'to' ? 'from' : 'to';
+    const found = links.filter((l) => l[end] === selected);
+    if (!found.length) return '<p class="cap">ยังไม่ได้ใส่ประเด็นที่เกี่ยวข้องในรุ่นนี้</p>';
+    return `<ul>${found.map((l) => `<li><button class="jump" data-t="${l[other]}">${esc(byId[l[other]].name)}</button><div><span class="tag ${l.evidence}">${EVIDENCE[l.evidence]}</span>${esc(l.text)}</div>${srcHtml(l.sources)}</li>`).join('')}</ul>`;
+  }
+
+  function solutionHtml(s) {
+    const who = [s.owner && `ผู้รับผิดชอบหรือผู้เสนอ: ${esc(s.owner)}`, s.due && `กำหนดเวลา: ${esc(s.due)}`].filter(Boolean);
+    return `<li><span class="tag ${s.status}">${STATUS[s.status]}</span>${esc(s.text)}${who.map((w) => `<div class="who">${w}</div>`).join('')}${srcHtml(s.sources)}</li>`;
+  }
+
+  function drawDetail() {
+    const t = byId[selected];
+    const stale = daysSince(t.checked) > STALE_DAYS;
+    const tr = t.trend;
+    $('detail').innerHTML = `<div class="head"><div><div class="num">${esc(t.headline.value)}</div><p class="cap">${esc(t.headline.caption)}</p></div>
+      <div><h2>${esc(t.name)}</h2><p class="meta">หมวด${esc(t.category)} · ตรวจล่าสุด ${thaiDate(t.checked)}${stale ? ' <span class="old">ข้อมูลอาจเก่า</span>' : ''}</p><p class="sum">${esc(t.summary)}</p>${srcHtml(t.sources)}</div></div>
+      ${tr ? `<section class="trend"><h3>${esc(tr.title)}</h3><p class="cap">${esc(tr.unit)}</p><div class="plot" id="plot"></div>${tr.note ? `<p class="cap">${esc(tr.note)}</p>` : ''}${srcHtml(tr.sources)}
+        <details><summary>ดูเป็นตาราง</summary><table><tr><th>ช่วงเวลา</th><th>${esc(tr.unit)}</th></tr>${tr.points.map(([label, v]) => `<tr><td>${esc(label)}</td><td>${v.toLocaleString('th-TH')}</td></tr>`).join('')}</table></details></section>` : ''}
+      <div class="cols"><section><h3>ทางแก้และความคืบหน้า</h3><ul>${t.solutions.map(solutionHtml).join('')}</ul></section>
+      <section><h3>เส้นเวลา</h3><ul class="time">${t.timeline.map((e) => `<li><time>${thaiDate(e.date)}</time><div>${esc(e.text)}${srcHtml(e.sources)}</div></li>`).join('')}</ul></section>
+      <section><h3>เกิดจากอะไร</h3>${linksHtml('to')}</section><section><h3>ส่งผลต่ออะไร</h3>${linksHtml('from')}</section>
+      <section><h3>งานวิจัยและหลักฐาน</h3><ul>${t.research.map((r) => `<li>${esc(r.text)}${srcHtml(r.sources)}</li>`).join('')}</ul></section></div>
+      <div class="gap"><h3>ช่องว่างที่เห็น</h3><p>${esc(t.gap)}</p></div>`;
+    $('detail').querySelectorAll('.jump').forEach((b) => { b.onclick = () => go(b.dataset.t, true); });
+    drawTrend();
+  }
+
+  // จุดข้อมูลคือ [ป้ายเวลา, ค่า, ตำแหน่งเวลาเป็นปี] ช่วงที่ข้อมูลขาดปีและค่าคาดการณ์ใช้เส้นประ
+  function drawTrend() {
+    const tr = byId[selected].trend;
+    const plot = $('plot');
+    if (!tr || !plot) return;
+    const W = plot.clientWidth;
+    const [H, top, bottom, left, right] = [240, 30, 30, tr.points.some(([, v]) => v >= 10000) ? 76 : 40, 72];
+    const at = tr.points.map(([label, v, x]) => ({ label, v, x: x ?? Number(label.match(/\d+/)[0]) }));
+    const values = at.map((p) => p.v);
+    const [min, max] = [Math.min(...values), Math.max(...values)];
+    const rough = (max - min) / 3;
+    const mag = 10 ** Math.floor(Math.log10(rough));
+    const step = [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= rough);
+    const lo = Math.floor(min / step) * step;
+    const hi = Math.ceil(max / step) * step;
+    const x0 = at[0].x;
+    const x1 = at.at(-1).x;
+    const px = (x) => left + (x - x0) / (x1 - x0) * (W - left - right);
+    const py = (v) => top + (hi - v) / (hi - lo) * (H - top - bottom);
+    const fmt = (v) => v.toLocaleString('th-TH', { maximumFractionDigits: 2 });
+    const ticks = Array.from({ length: Math.round((hi - lo) / step) + 1 }, (_, i) => lo + i * step);
+    const isForecast = (p) => tr.forecast === p.label;
+    const isDashed = (p, i) => p.x - at[i].x > 1 || isForecast(p);
+    const plotHasGap = at.slice(1).some(isDashed);
+    let lastLabel = Infinity;
+    const labels = at.toReversed().filter((p) => {
+      if (lastLabel - px(p.x) < 58) return false;
+      lastLabel = px(p.x);
+      return true;
+    });
+    plot.innerHTML = `<svg role="img" tabindex="0" aria-label="${esc(tr.title)} จาก ${fmt(values[0])} ใน ${esc(at[0].label)} เป็น ${fmt(values.at(-1))} ใน ${esc(at.at(-1).label)}">
+      ${ticks.map((v) => `<line class="g" x1="${left}" x2="${W - right}" y1="${py(v)}" y2="${py(v)}"/><text x="${left - 8}" y="${py(v) + 4}" text-anchor="end">${fmt(v)}</text>`).join('')}
+      <line class="hair" y1="${top}" y2="${H - bottom}"/>
+      ${at.slice(1).map((p, i) => `<path class="l ${isDashed(p, i) ? 'x' : ''}" d="M${px(at[i].x)} ${py(at[i].v)}L${px(p.x)} ${py(p.v)}"/>`).join('')}
+      ${at.map((p) => `<circle class="${isForecast(p) ? 'f' : ''}" cx="${px(p.x)}" cy="${py(p.v)}" r="5"/>`).join('')}
+      <text class="v" x="${px(x1) + 12}" y="${py(values.at(-1)) + 5}">${fmt(values.at(-1))}</text>
+      ${labels.map((p) => `<text x="${px(p.x)}" y="${H - 6}" text-anchor="middle">${esc(p.label)}</text>`).join('')}</svg><div class="tip"><b></b><span></span></div>
+      <p class="cap">${[lo > 0 && 'แกนตั้งไม่ได้เริ่มที่ศูนย์', plotHasGap && 'เส้นประคือช่วงที่ไม่มีข้อมูลทุกปีหรือเป็นค่าคาดการณ์'].filter(Boolean).join(' · ')}</p>`;
+    const svg = plot.querySelector('svg');
+    const hair = plot.querySelector('.hair');
+    const tip = plot.querySelector('.tip');
+    let active = at.length - 1;
+    const showPoint = (i) => {
+      active = i;
+      const x = px(at[i].x);
+      hair.setAttribute('x1', x);
+      hair.setAttribute('x2', x);
+      tip.querySelector('b').textContent = fmt(at[i].v);
+      tip.querySelector('span').textContent = at[i].label + (isForecast(at[i]) ? ' (คาดการณ์)' : '');
+      tip.style.left = `${Math.max(50, Math.min(W - 50, x))}px`;
+      tip.style.top = py(at[i].v) > H / 2 ? '0' : `${H - bottom - 60}px`;
+      hair.style.visibility = tip.style.visibility = 'visible';
+    };
+    const hide = () => { hair.style.visibility = tip.style.visibility = 'hidden'; };
+    const nearest = (e) => {
+      const x = e.clientX - svg.getBoundingClientRect().left;
+      showPoint(at.reduce((best, p, i) => (Math.abs(px(p.x) - x) < Math.abs(px(at[best].x) - x) ? i : best), 0));
+    };
+    svg.onpointermove = nearest;
+    svg.onpointerdown = nearest;
+    svg.onpointerleave = hide;
+    svg.onfocus = () => showPoint(active);
+    svg.onblur = hide;
+    svg.onkeydown = (e) => {
+      const move = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!move) return;
+      e.preventDefault();
+      showPoint(Math.max(0, Math.min(at.length - 1, active + move)));
+    };
+  }
+
+  function show(id, scroll) {
+    selected = id;
+    chain = -1;
+    drawMap();
+    drawDetail();
+    if (scroll) {
+      $('detail').scrollIntoView();
+      $('detail').focus({ preventScroll: true });
+    }
+  }
+
+  function go(id, scroll) {
+    show(id, scroll);
+    history.replaceState(null, '', `#${id}`);
+  }
+
+  $('cat').innerHTML = `<option value="">ทุกหมวด</option>${[...new Set(topics.map((t) => t.category))].map((c) => `<option>${esc(c)}</option>`).join('')}`;
+  $('st').innerHTML = `<option value="">ทางแก้ทุกสถานะ</option>${Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}`;
+
+  function drawList() {
+    const q = $('q').value.trim().toLowerCase();
+    const cat = $('cat').value;
+    const status = $('st').value;
+    const found = topics.filter((t) => (!cat || t.category === cat)
+      && (!status || t.solutions.some((s) => s.status === status))
+      && (!q || JSON.stringify([t.name, t.category, t.headline, t.summary, t.solutions.map((s) => [s.text, s.owner]), t.research.map((r) => r.text), t.timeline.map((e) => e.text), t.gap]).toLowerCase().includes(q)));
+    $('list').innerHTML = found.map((t) => {
+      const near = new Set(links.filter((l) => l.from === t.id || l.to === t.id).map((l) => (l.from === t.id ? l.to : l.from)));
+      return `<button class="row" data-t="${t.id}"><b>${esc(t.name)}</b><span>${esc(t.headline.value)} ${esc(t.headline.caption)}</span><span class="meta">ทางแก้ ${t.solutions.length} รายการ เชื่อมกับ ${near.size} ประเด็น</span></button>`;
+    }).join('') || '<p>ไม่พบประเด็นที่ตรงกัน ลองใช้คำอื่นหรือล้างตัวกรอง</p>';
+    $('list').querySelectorAll('.row').forEach((b) => { b.onclick = () => go(b.dataset.t, true); });
+  }
+  for (const id of ['q', 'cat', 'st']) $(id).addEventListener('input', drawList);
+
+  const fromHash = () => {
+    const id = location.hash.slice(1);
+    show(Object.hasOwn(byId, id) ? id : DEFAULT_TOPIC, false);
+  };
+  addEventListener('hashchange', fromHash);
+  fromHash();
+  drawList();
+  new ResizeObserver(() => { drawMap(); drawTrend(); }).observe(map);
+  document.fonts.ready.then(drawMap);
+}
+
+try {
+  const [index, sources, links] = await Promise.all(['index.json', 'sources.json', 'links.json'].map(load));
+  const topics = await Promise.all(index.topics.map((id) => load(`topics/${id}.json`)));
+  start(index, sources, links, topics);
+} catch (e) {
+  console.error(e);
+  $('detail').innerHTML = '<h2>โหลดข้อมูลไม่สำเร็จ</h2><p>ลองโหลดหน้านี้ใหม่อีกครั้ง</p>';
+}
+</script></body></html>
