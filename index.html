@@ -60,8 +60,16 @@ summary{cursor:pointer;min-height:44px;padding:9px 0;font-size:14px}table{border
 .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr);gap:4px 28px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 0;align-items:baseline}
 .row b{font-size:18px}.row:hover b{text-decoration:underline}
 .about{background:var(--field)}.about .cols{margin-top:18px}
-.views{display:flex;gap:4px 24px;margin:14px 0 0}.views a{min-height:44px;padding:9px 0;font-weight:500;text-decoration:none;border-bottom:3px solid transparent}.views a:hover{border-color:var(--edge)}.views a[aria-current]{border-color:var(--ink);font-weight:700}
-body.pv :is(.chains,#map,.key,#strip,#detail,#topics,.formap),body:not(.pv) :is(#pivotview,.forpivot){display:none}
+.views{display:flex;flex-wrap:wrap;gap:4px 24px;margin:14px 0 0}.views a{white-space:nowrap;min-height:44px;padding:9px 0;font-weight:500;text-decoration:none;border-bottom:3px solid transparent}.views a:hover{border-color:var(--edge)}.views a[aria-current]{border-color:var(--ink);font-weight:700}
+body:not([data-view=map]) :is(.chains,#map,.key,#strip,#detail,#topics,.formap),body:not([data-view=pivot]) :is(#pivotview,.forpivot),body:not([data-view=promises]) :is(#promiseview,.forpromises),body:not([data-view=rights]) :is(#rightview,.forrights){display:none}
+.counts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.promise{display:grid;grid-template-columns:150px minmax(0,1.7fr) minmax(0,1fr);gap:6px 32px;padding:18px 0}.promise h3{margin:0 0 4px}.promise .when{font-weight:700}
+.tag.late{background:var(--redbg);border-color:var(--redbg);color:#fff}.tag.done{background:var(--field);border-color:var(--field)}
+.urgent{color:var(--red);font-weight:700}
+.rights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:28px}.rights article{border-top:2px solid var(--ink);padding-top:14px}
+.rights h3{font-size:22px;margin:0 0 4px}.rights h4{font-size:14px;font-weight:500;color:var(--soft);margin:14px 0 2px}.rights ul{list-style:disc;padding-left:20px}.rights li{padding:2px 0;border:0}
+.act{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;margin:14px 12px 4px 0;background:var(--redbg);color:#fff;border-radius:8px;font-weight:700;text-decoration:none}.act:hover{text-decoration:underline}
+.warn{background:var(--panel);padding:10px 14px;margin-top:12px}
 .fields{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;align-items:end}.fields label{flex:1 1 170px;max-width:260px;font-size:14px;color:var(--soft)}
 .fields select,.fields button{display:block;width:100%;min-height:44px;font-size:16px;color:var(--ink);padding:6px 12px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg)}.fields button{width:auto}
 .scroll{overflow-x:auto;margin-top:12px}
@@ -73,17 +81,20 @@ body.pv :is(.chains,#map,.key,#strip,#detail,#topics,.formap),body:not(.pv) :is(
 .pt td button[aria-pressed=true]{outline:3px solid var(--red);outline-offset:-3px}
 .pt .none{padding-right:12px;color:var(--soft)}.pt .group>*,.pt .tot,.pt tfoot>tr>*{font-weight:700}.pt .sub>:first-child{padding-left:18px}.pt tfoot tr>:nth-child(n){border-top:2px solid var(--ink);border-bottom:0}
 #picked{margin-top:32px}#picked ul{max-width:820px}
-@media(max-width:760px){.fields label{flex-basis:40%}.pt tr>:first-child{min-width:112px;max-width:132px}.intro,.head,.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}#map{height:960px}.node{font-size:14px;padding:5px 8px;max-width:112px}.sum{font-size:17px}}
-</style></head><body>
+@media(max-width:760px){.promise,.rights{grid-template-columns:minmax(0,1fr)}.fields label{flex-basis:40%}.pt tr>:first-child{min-width:112px;max-width:132px}.intro,.head,.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}#map{height:960px}.node{font-size:14px;padding:5px 8px;max-width:112px}.sum{font-size:17px}}
+</style></head><body data-view="map">
 <header class="top band">
-<div class="intro"><h1>กางไทย</h1><p class="formap"><strong>แผนที่ปัญหาไทย</strong> ปัญหาใหญ่ของประเทศมักเป็นเหตุและผลของกันและกัน กดที่ประเด็นใดก็ได้เพื่อดูว่าเกิดจากอะไร ส่งผลต่ออะไร และมีใครเสนอทางแก้ไว้แล้วบ้าง <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p><p class="forpivot"><strong>ตารางสรุปแบบ pivot</strong> เลือกเองว่าจะนับอะไร แยกแถวและคอลัมน์ด้วยอะไร แล้วกดที่ตัวเลขเพื่อดูรายการข้างใน <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p></div>
-<nav class="views" aria-label="มุมมอง"><a href="#" id="vmap">แผนที่</a><a href="#pivot" id="vpivot">ตาราง pivot</a></nav>
+<div class="intro"><h1>กางไทย</h1><p class="formap"><strong>แผนที่ปัญหาไทย</strong> ปัญหาใหญ่ของประเทศมักเป็นเหตุและผลของกันและกัน กดที่ประเด็นใดก็ได้เพื่อดูว่าเกิดจากอะไร ส่งผลต่ออะไร และมีใครเสนอทางแก้ไว้แล้วบ้าง <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p><p class="forpivot"><strong>ตารางสรุปแบบ pivot</strong> เลือกเองว่าจะนับอะไร แยกแถวและคอลัมน์ด้วยอะไร แล้วกดที่ตัวเลขเพื่อดูรายการข้างใน <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p><p class="forpromises"><strong>ตามคำสัญญา</strong> หน่วยงานรัฐรับปากหรือตั้งเป้าอะไรไว้ ครบกำหนดเมื่อไร และเราพบหลักฐานว่าทำถึงไหน <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p><p class="forrights"><strong>สิทธิที่ใช้ได้เลย</strong> เงินและความช่วยเหลือที่เกี่ยวกับปัญหาในแผนที่ ใครมีสิทธิ ติดต่อที่ไหน และหมดเขตเมื่อไร <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p></div>
+<nav class="views" aria-label="มุมมอง"><a href="#" data-to="map">แผนที่</a><a href="#promises" data-to="promises">ตามคำสัญญา</a><a href="#rights" data-to="rights">สิทธิที่ใช้ได้เลย</a><a href="#pivot" data-to="pivot">ตาราง pivot</a></nav>
 <div class="chains" id="chains" role="group" aria-label="ลูกโซ่ตัวอย่าง"><span>ดูลูกโซ่ตัวอย่าง</span></div>
 <div id="map"><svg aria-hidden="true"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:context-stroke;stroke:none;opacity:1"/></marker></defs><g id="edges"></g></svg></div>
 <div class="key"><span><i></i>สาเหตุที่ส่งมาถึงประเด็นที่เลือก</span><span><i class="r"></i>ผลที่ส่งต่อ</span><span><i class="m"></i>มีตัวเลขหรืองานวิจัยวัดไว้</span><span><i class="c"></i>มีแหล่งกล่าวถึง</span><span><i class="d"></i>สมมติฐาน</span></div>
 <p id="strip" aria-live="polite"></p>
 </header>
 <main>
+<section class="band" id="promiseview"><h2>คำสัญญาและเป้าหมายของรัฐ</h2><p class="cap">“ยังไม่พบ” หมายถึงเราค้นข่าวและเว็บหน่วยงานแล้วไม่เจอ ไม่ได้แปลว่าหน่วยงานไม่ได้ทำ</p>
+<div class="counts" id="pcounts" role="group" aria-label="กรองตามสถานะ"></div><ul id="plist" aria-live="polite"></ul></section>
+<section class="band" id="rightview"><h2>ช่วยเรื่องอะไรได้บ้าง</h2><p class="cap">เงื่อนไขเปลี่ยนได้ โทรยืนยันกับหน่วยงานก่อนใช้สิทธิทุกครั้ง</p><div class="rights" id="rlist"></div></section>
 <section class="band" id="pivotview"><h2 id="ptitle"></h2><p class="cap">ตัวเลขนับจากสิ่งที่เว็บนี้รวบรวมไว้ ไม่ใช่จำนวนทั้งหมดที่มีในประเทศ</p>
 <div class="fields"><label>นับอะไร<select id="p-data"></select></label><label>แถว<select id="p-row"></select></label><label>แถวย่อย<select id="p-sub"></select></label><label>คอลัมน์<select id="p-col"></select></label><label>แสดงเป็น<select id="p-show"></select></label><label>เฉพาะหมวด<select id="p-cat"></select></label><button id="p-swap">สลับแถวกับคอลัมน์</button></div>
 <div class="scroll" id="ptable" tabindex="0" role="region" aria-labelledby="ptitle"></div>
@@ -122,7 +133,15 @@ function daysSince(iso) {
   return (Date.now() - new Date(y - 543, m - 1, d)) / 864e5;
 }
 
-function start(index, sources, links, topics) {
+// นับถึงสิ้นวันสุดท้าย วันที่แบบไม่ครบ เช่น 2570-01 หรือ 2570 หมายถึงวันสุดท้ายของช่วงนั้น
+function daysLeft(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const last = d ? new Date(y - 543, m - 1, d) : new Date(y - 543, m ?? 12, 0);
+  const now = new Date();
+  return Math.round((last - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+}
+
+function start(index, sources, links, topics, promises, rights) {
   const byId = Object.fromEntries(topics.map((t) => [t.id, t]));
   const chains = index.chains;
   const map = $('map');
@@ -323,19 +342,24 @@ function start(index, sources, links, topics) {
   }
   for (const id of ['q', 'cat', 'st']) $(id).addEventListener('input', drawList);
 
-  const pivot = startPivot({ sources, links, topics, byId, srcHtml, openTopic: (id) => { history.pushState(null, '', `#${id}`); fromHash(); show(id, true); } });
+  const openTopic = (id) => { history.pushState(null, '', `#${id}`); fromHash(); show(id, true); };
+  const pivot = startPivot({ sources, links, topics, byId, srcHtml, openTopic });
+  drawPromises({ promises, byId, srcHtml, openTopic });
+  drawRights({ rights, byId, srcHtml, openTopic });
 
   function fromHash() {
     const id = location.hash.slice(1);
-    const isPivot = id.split('?')[0] === 'pivot';
-    const switched = document.body.classList.contains('pv') !== isPivot;
-    document.body.classList.toggle('pv', isPivot);
-    $(isPivot ? 'vpivot' : 'vmap').setAttribute('aria-current', 'page');
-    $(isPivot ? 'vmap' : 'vpivot').removeAttribute('aria-current');
-    if (switched) scrollTo(0, 0);
-    if (isPivot) {
-      $('vmap').href = `#${selected}`;
-      pivot.open(id.split('?')[1]);
+    const [name, query] = id.split('?');
+    const view = ['promises', 'rights', 'pivot'].includes(name) ? name : 'map';
+    if (document.body.dataset.view !== view) scrollTo(0, 0);
+    document.body.dataset.view = view;
+    document.querySelectorAll('.views a').forEach((a) => {
+      if (a.dataset.to === view) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (view === 'pivot') pivot.open(query);
+    if (view !== 'map') {
+      document.querySelector('[data-to=map]').href = `#${selected}`;
       return;
     }
     show(Object.hasOwn(byId, id) ? id : DEFAULT_TOPIC, false);
@@ -346,6 +370,54 @@ function start(index, sources, links, topics) {
   drawList();
   new ResizeObserver(() => { if (map.clientWidth) { drawMap(); drawTrend(); } }).observe(map);
   document.fonts.ready.then(drawMap);
+}
+
+function drawPromises({ promises, byId, srcHtml, openTopic }) {
+  const NAMES = { late: 'เลยวัน ยังไม่พบว่าเสร็จ', partial: 'คืบหน้า', open: 'รอดูผล', done: 'ทำแล้ว' };
+  const items = promises.map((p) => {
+    const left = p.due ? daysLeft(p.due) : Infinity;
+    return { ...p, left, group: p.state !== 'done' && left < 0 ? 'late' : p.state };
+  }).sort((a, b) => (a.state === 'done') - (b.state === 'done') || (a.left === b.left ? 0 : a.left - b.left));
+  let group = '';
+
+  function draw() {
+    $('pcounts').innerHTML = [['', 'ทั้งหมด'], ...Object.entries(NAMES)].map(([k, name]) =>
+      `<button class="pill" data-g="${k}" aria-pressed="${k === group}">${name} ${items.filter((p) => !k || p.group === k).length}</button>`).join('');
+    $('plist').innerHTML = items.filter((p) => !group || p.group === group).map((p) => {
+      const soon = p.state !== 'done' && p.left >= 0 && p.left <= 60 ? `<div class="urgent">${p.left ? `อีก ${p.left} วัน` : 'วันนี้'}</div>` : '';
+      const late = p.group === 'late' ? `<div class="urgent">เลยมา ${-p.left} วัน</div>` : '';
+      return `<li class="promise"><div><div class="when">${p.dueText ? esc(p.dueText) : thaiDate(p.due)}</div>${soon}${late}</div>
+        <div><h3>${esc(p.text)}</h3><p><span class="tag ${p.group}">${NAMES[p.group]}</span>${esc(p.finding)}</p>${srcHtml(p.sources)}</div>
+        <div><div class="who">ผู้รับผิดชอบ: ${esc(p.owner)}</div><div class="who">ตรวจล่าสุด ${thaiDate(p.checked)}</div><button class="jump" data-t="${p.topic}">${esc(byId[p.topic].name)}</button></div></li>`;
+    }).join('') || '<li>ไม่มีรายการในสถานะนี้</li>';
+    $('pcounts').querySelectorAll('button').forEach((b) => { b.onclick = () => {
+      group = b.dataset.g;
+      draw();
+      $('pcounts').querySelector(`[data-g="${group}"]`).focus();
+    }; });
+    $('plist').querySelectorAll('.jump').forEach((b) => { b.onclick = () => openTopic(b.dataset.t); });
+  }
+  draw();
+}
+
+function drawRights({ rights, byId, srcHtml, openTopic }) {
+  const left = (r) => (r.deadline ? daysLeft(r.deadline) : Infinity);
+  const list = (items) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  // เรื่องที่ยังไม่หมดเขตและใกล้หมดเขตขึ้นก่อน เรื่องที่หมดเขตแล้วอยู่ท้าย
+  const order = (r) => (left(r) < 0 ? [1, 0] : [0, left(r)]);
+  const sorted = [...rights].sort((a, b) => {
+    const [x, y] = [order(a), order(b)];
+    return x[0] - y[0] || (x[1] === y[1] ? 0 : x[1] - y[1]);
+  });
+  $('rlist').innerHTML = sorted.map((r) => {
+    const n = left(r);
+    const end = r.deadline ? `<p class="urgent">${n < 0 ? 'ผ่านวันที่นี้แล้ว ถามรอบใหม่กับหน่วยงาน' : n ? `เหลือ ${n} วัน` : 'วันนี้วันสุดท้าย'} (${thaiDate(r.deadline)})</p><p class="cap">${esc(r.deadlineText)}</p>` : '';
+    return `<article><h3>${esc(r.name)}</h3><p>${esc(r.gain)}</p>${end}
+      ${r.phone ? `<a class="act" href="tel:${r.phone[0]}">โทร ${r.phone[0]}</a>${esc(r.phone[1])}` : ''}${r.link ? `<a class="act" href="${esc(r.link[0])}" target="_blank" rel="noopener">${esc(r.link[1])}</a>` : ''}
+      <h4>ใครใช้ได้</h4>${list(r.who)}<h4>ทำอย่างไร</h4>${list(r.how)}${r.note ? `<p class="warn">${esc(r.note)}</p>` : ''}
+      ${srcHtml(r.sources)}<p class="meta">ตรวจล่าสุด ${thaiDate(r.checked)}</p><button class="jump" data-t="${r.topic}">ดูปัญหา: ${esc(byId[r.topic].name)}</button></article>`;
+  }).join('');
+  $('rlist').querySelectorAll('.jump').forEach((b) => { b.onclick = () => openTopic(b.dataset.t); });
 }
 
 // ตาราง pivot: แต่ละชุดข้อมูลเป็นรายการแบน ๆ ที่มีค่าของทุกมิติ แล้วนับตามแถวและคอลัมน์ที่เลือก
@@ -479,9 +551,9 @@ function startPivot({ sources, links, topics, byId, srcHtml, openTopic }) {
 }
 
 try {
-  const [index, sources, links] = await Promise.all(['index.json', 'sources.json', 'links.json'].map(load));
+  const [index, sources, links, promises, rights] = await Promise.all(['index', 'sources', 'links', 'promises', 'rights'].map((name) => load(`${name}.json`)));
   const topics = await Promise.all(index.topics.map((id) => load(`topics/${id}.json`)));
-  start(index, sources, links, topics);
+  start(index, sources, links, topics, promises, rights);
 } catch (e) {
   console.error(e);
   $('detail').innerHTML = '<h2>โหลดข้อมูลไม่สำเร็จ</h2><p>ลองโหลดหน้านี้ใหม่อีกครั้ง</p>';

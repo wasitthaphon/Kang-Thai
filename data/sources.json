@@ -583,5 +583,130 @@
   "name": "ไทยรัฐ 16 ธ.ค. 2569",
   "url": "https://www.thairath.co.th/news/politic/2978560",
   "primary": false
+ },
+ "r1oct": {
+  "name": "สยามรัฐ 26 ต.ค. 2569",
+  "url": "https://siamrath.co.th/agriculture/331303",
+  "primary": false
+ },
+ "kokmap": {
+  "name": "สยามรัฐ 16 ธ.ค. 2569",
+  "url": "https://siamrath.co.th/agriculture/342200",
+  "primary": false
+ },
+ "koksoil": {
+  "name": "Thai PBS 17 ธ.ค. 2569",
+  "url": "https://www.thaipbs.or.th/news/content/574377",
+  "primary": false
+ },
+ "duty17": {
+  "name": "ฐานเศรษฐกิจ 24 ธ.ค. 2569",
+  "url": "https://www.thansettakij.com/social-biz/676540",
+  "primary": false
+ },
+ "waslaw2": {
+  "name": "มติชน 20 ธ.ค. 2569",
+  "url": "https://www.matichon.co.th/economy/news_6020594",
+  "primary": false
+ },
+ "stack": {
+  "name": "Hfocus 1 ธ.ค. 2569",
+  "url": "https://www.hfocus.org/content/2026/12/40470",
+  "primary": false
+ },
+ "ocsb": {
+  "name": "สำนักงานคณะกรรมการอ้อยและน้ำตาลทราย",
+  "url": "https://www.ocsb.go.th/news/54900",
+  "primary": true
+ },
+ "airlaw": {
+  "name": "ฐานเศรษฐกิจ 12 ธ.ค. 2569",
+  "url": "https://www.thansettakij.com/economy/675764",
+  "primary": false
+ },
+ "iptarget": {
+  "name": "The Coverage 29 ต.ค. 2569",
+  "url": "https://www.thecoverage.info/news/content/12464",
+  "primary": false
+ },
+ "iprate": {
+  "name": "Hfocus 30 ต.ค. 2569",
+  "url": "https://www.hfocus.org/content/2026/10/40081",
+  "primary": false
+ },
+ "bribe": {
+  "name": "กรุงเทพธุรกิจ 2 ธ.ค. 2569",
+  "url": "https://www.bangkokbiznews.com/economics/1263234",
+  "primary": false
+ },
+ "kidreg": {
+  "name": "PPTV เงินอุดหนุนบุตร 2569",
+  "url": "https://www.pptvhd36.com/news/%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%A1/264333",
+  "primary": false
+ },
+ "kidpay": {
+  "name": "กรมประชาสัมพันธ์ 5 พ.ย. 2569",
+  "url": "https://prd.go.th/main/article/f858fbd3-8b8f-4e3c-9a01-a2aa05720552",
+  "primary": true
+ },
+ "debtbot": {
+  "name": "ธปท. โครงการปิดหนี้ไว ไปต่อได้",
+  "url": "https://www.bot.or.th/th/cleardebt.html",
+  "primary": true
+ },
+ "debtend": {
+  "name": "แนวหน้า ข่าวจาก SAM 5 พ.ย. 2569",
+  "url": "https://www.naewna.com/n/pr-news/150675/",
+  "primary": false
+ },
+ "amlo": {
+  "name": "ปปง. ระบบคุ้มครองสิทธิผู้เสียหาย",
+  "url": "https://khumkrongsit.amlo.go.th/",
+  "primary": true
+ },
+ "amlostep": {
+  "name": "เดลินิวส์ 11 ส.ค. 2569",
+  "url": "https://www.dailynews.co.th/news/6099742/",
+  "primary": false
+ },
+ "amlodoc": {
+  "name": "สภาองค์กรของผู้บริโภค ขั้นตอนขอเงินคืน",
+  "url": "https://www.tcc.or.th/tcc_media/amlo-refund-process/",
+  "primary": true
+ },
+ "aoc": {
+  "name": "ฐานเศรษฐกิจ ขั้นตอนแจ้ง 1441",
+  "url": "https://www.thansettakij.com/technology/638883",
+  "primary": false
+ },
+ "leavepay": {
+  "name": "ฐานเศรษฐกิจ กฎหมายลาคลอดใหม่",
+  "url": "https://www.thansettakij.com/economy/645895",
+  "primary": false
+ },
+ "leavedad": {
+  "name": "Sanook เงื่อนไขลาคลอด 120 วัน",
+  "url": "https://www.sanook.com/news/9855542/",
+  "primary": false
+ },
+ "nsfjoin": {
+  "name": "โพสต์ทูเดย์ 23 พ.ย. 2569",
+  "url": "https://www.posttoday.com/business/752362",
+  "primary": false
+ },
+ "m40": {
+  "name": "Thai PBS Policy Watch มาตรา 40",
+  "url": "https://policywatch.thaipbs.or.th/article/life-245",
+  "primary": false
+ },
+ "m40pay": {
+  "name": "กรุงเทพธุรกิจ 22 ต.ค. 2569",
+  "url": "https://www.bangkokbiznews.com/news/1257515",
+  "primary": false
+ },
+ "h1323": {
+  "name": "โพสต์ทูเดย์ 3 มี.ค. 2569",
+  "url": "https://www.posttoday.com/smart-life/738791",
+  "primary": false
  }
 }

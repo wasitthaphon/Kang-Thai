@@ -66,6 +66,25 @@ for (const chain of index.chains) {
     check(links.some((l) => l.from === chain.path[i] && l.to === to), `ลูกโซ่ "${chain.name}": ไม่มีเส้น ${chain.path[i]} → ${to}`);
   });
 }
+const promises = read('promises.json');
+const rights = read('rights.json');
+promises.forEach((p, i) => {
+  const where = `คำสัญญา ${i + 1} (${p.text})`;
+  check(index.topics.includes(p.topic), `${where}: ไม่มีประเด็นนี้`);
+  check(['done', 'partial', 'open'].includes(p.state), `${where}: สถานะไม่ถูกต้อง`);
+  check(p.text && p.owner && p.finding, `${where}: ข้อมูลไม่ครบ`);
+  check(p.due ? DATE.test(p.due) : p.dueText, `${where}: ไม่มีกำหนดเวลา`);
+  check(DATE.test(p.checked), `${where}: วันที่ตรวจไม่ถูกต้อง`);
+  checkSources(p.sources, where);
+});
+rights.forEach((r) => {
+  const where = `สิทธิ "${r.name}"`;
+  check(index.topics.includes(r.topic), `${where}: ไม่มีประเด็นนี้`);
+  check(r.name && r.gain && r.who?.length && r.how?.length, `${where}: ข้อมูลไม่ครบ`);
+  check(!r.deadline || (/^25\d\d-\d\d-\d\d$/.test(r.deadline) && r.deadlineText), `${where}: วันสุดท้ายไม่ถูกต้อง`);
+  check(DATE.test(r.checked), `${where}: วันที่ตรวจไม่ถูกต้อง`);
+  checkSources(r.sources, where);
+});
 for (const [key, s] of Object.entries(sources)) {
   check(/^https?:\/\//.test(s.url) && s.name, `แหล่ง ${key}: ข้อมูลไม่ครบ`);
   check(used.has(key), `แหล่ง ${key}: ไม่มีที่ใช้`);
@@ -87,4 +106,4 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`ผ่าน: ${index.topics.length} ประเด็น ${links.length} เส้น ${Object.keys(sources).length} แหล่ง`);
+console.log(`ผ่าน: ${index.topics.length} ประเด็น ${links.length} เส้น ${promises.length} คำสัญญา ${rights.length} สิทธิ ${Object.keys(sources).length} แหล่ง`);
