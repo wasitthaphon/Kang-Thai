@@ -61,7 +61,9 @@ summary{cursor:pointer;min-height:44px;padding:9px 0;font-size:14px}table{border
 .row b{font-size:18px}.row:hover b{text-decoration:underline}
 .about{background:var(--field)}.about .cols{margin-top:18px}
 .views{display:flex;flex-wrap:wrap;gap:4px 24px;margin:14px 0 0}.views a{white-space:nowrap;min-height:44px;padding:9px 0;font-weight:500;text-decoration:none;border-bottom:3px solid transparent}.views a:hover{border-color:var(--edge)}.views a[aria-current]{border-color:var(--ink);font-weight:700}
-body:not([data-view=map]) :is(.chains,#map,.key,#strip,#detail,#topics,.formap),body:not([data-view=pivot]) :is(#pivotview,.forpivot),body:not([data-view=promises]) :is(#promiseview,.forpromises),body:not([data-view=rights]) :is(#rightview,.forrights){display:none}
+body:not([data-view=map]) :is(.chains,#map,.key,#strip,#detail,#topics,.formap),body:not([data-view=pivot]) :is(#pivotview,.forpivot),body:not([data-view=promises]) :is(#promiseview,.forpromises),body:not([data-view=rights]) :is(#rightview,.forrights),body:not([data-view=sources]) :is(#sourceview,.forsources){display:none}
+.source{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px 40px;padding:18px 0}.source h3{margin:0;font-size:17px}.source .url{overflow-wrap:anywhere;font-size:14px;color:var(--soft)}.source details ul{list-style:disc;padding-left:20px}.source details li{padding:3px 0;border:0}
+.source .open a{display:inline-block;padding:9px 0;margin-right:20px;font-weight:500}
 .counts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
 .promise{display:grid;grid-template-columns:150px minmax(0,1.7fr) minmax(0,1fr);gap:6px 32px;padding:18px 0}.promise h3{margin:0 0 4px}.promise .when{font-weight:700}
 .tag.late{background:var(--redbg);border-color:var(--redbg);color:#fff}.tag.done{background:var(--field);border-color:var(--field)}
@@ -81,11 +83,11 @@ body:not([data-view=map]) :is(.chains,#map,.key,#strip,#detail,#topics,.formap),
 .pt td button[aria-pressed=true]{outline:3px solid var(--red);outline-offset:-3px}
 .pt .none{padding-right:12px;color:var(--soft)}.pt .group>*,.pt .tot,.pt tfoot>tr>*{font-weight:700}.pt .sub>:first-child{padding-left:18px}.pt tfoot tr>:nth-child(n){border-top:2px solid var(--ink);border-bottom:0}
 #picked{margin-top:32px}#picked ul{max-width:820px}
-@media(max-width:760px){.promise,.rights{grid-template-columns:minmax(0,1fr)}.fields label{flex-basis:40%}.pt tr>:first-child{min-width:112px;max-width:132px}.intro,.head,.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}#map{height:960px}.node{font-size:14px;padding:5px 8px;max-width:112px}.sum{font-size:17px}}
+@media(max-width:760px){.promise,.rights,.source{grid-template-columns:minmax(0,1fr)}.fields label{flex-basis:40%}.pt tr>:first-child{min-width:112px;max-width:132px}.intro,.head,.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}#map{height:960px}.node{font-size:14px;padding:5px 8px;max-width:112px}.sum{font-size:17px}}
 </style></head><body data-view="map">
 <header class="top band">
-<div class="intro"><h1>กางไทย</h1><p class="formap"><strong>แผนที่ปัญหาไทย</strong> ปัญหาใหญ่ของประเทศมักเป็นเหตุและผลของกันและกัน กดที่ประเด็นใดก็ได้เพื่อดูว่าเกิดจากอะไร ส่งผลต่ออะไร และมีใครเสนอทางแก้ไว้แล้วบ้าง <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p><p class="forpivot"><strong>ตารางสรุปแบบ pivot</strong> เลือกเองว่าจะนับอะไร แยกแถวและคอลัมน์ด้วยอะไร แล้วกดที่ตัวเลขเพื่อดูรายการข้างใน <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p><p class="forpromises"><strong>ตามคำสัญญา</strong> หน่วยงานรัฐรับปากหรือตั้งเป้าอะไรไว้ ครบกำหนดเมื่อไร และเราพบหลักฐานว่าทำถึงไหน <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p><p class="forrights"><strong>สิทธิที่ใช้ได้เลย</strong> เงินและความช่วยเหลือที่เกี่ยวกับปัญหาในแผนที่ ใครมีสิทธิ ติดต่อที่ไหน และหมดเขตเมื่อไร <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p></div>
-<nav class="views" aria-label="มุมมอง"><a href="#" data-to="map">แผนที่</a><a href="#promises" data-to="promises">ตามคำสัญญา</a><a href="#rights" data-to="rights">สิทธิที่ใช้ได้เลย</a><a href="#pivot" data-to="pivot">ตาราง pivot</a></nav>
+<div class="intro"><h1>กางไทย</h1><p class="formap"><strong>แผนที่ปัญหาไทย</strong> ปัญหาใหญ่ของประเทศมักเป็นเหตุและผลของกันและกัน กดที่ประเด็นใดก็ได้เพื่อดูว่าเกิดจากอะไร ส่งผลต่ออะไร และมีใครเสนอทางแก้ไว้แล้วบ้าง <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p><p class="forpivot"><strong>ตารางสรุปแบบ pivot</strong> เลือกเองว่าจะนับอะไร แยกแถวและคอลัมน์ด้วยอะไร แล้วกดที่ตัวเลขเพื่อดูรายการข้างใน <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p><p class="forpromises"><strong>ตามคำสัญญา</strong> หน่วยงานรัฐรับปากหรือตั้งเป้าอะไรไว้ ครบกำหนดเมื่อไร และเราพบหลักฐานว่าทำถึงไหน <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p><p class="forrights"><strong>สิทธิที่ใช้ได้เลย</strong> เงินและความช่วยเหลือที่เกี่ยวกับปัญหาในแผนที่ ใครมีสิทธิ ติดต่อที่ไหน และหมดเขตเมื่อไร <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p><p class="forsources"><strong>คลังแหล่งข้อมูล</strong> ทุกแหล่งที่ใช้ในเว็บนี้ เราใช้ข้อความใดจากแหล่งนั้น และสำเนาสำรองสำหรับกรณีที่หน้าเดิมหายหรือถูกแก้ <strong>รุ่นทดลอง</strong> รวบรวมด้วย AI และยังไม่ได้ตรวจกับเอกสารต้นฉบับครบทุกรายการ</p></div>
+<nav class="views" aria-label="มุมมอง"><a href="#" data-to="map">แผนที่</a><a href="#promises" data-to="promises">ตามคำสัญญา</a><a href="#rights" data-to="rights">สิทธิที่ใช้ได้เลย</a><a href="#pivot" data-to="pivot">ตาราง pivot</a><a href="#sources" data-to="sources">คลังแหล่งข้อมูล</a></nav>
 <div class="chains" id="chains" role="group" aria-label="ลูกโซ่ตัวอย่าง"><span>ดูลูกโซ่ตัวอย่าง</span></div>
 <div id="map"><svg aria-hidden="true"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:context-stroke;stroke:none;opacity:1"/></marker></defs><g id="edges"></g></svg></div>
 <div class="key"><span><i></i>สาเหตุที่ส่งมาถึงประเด็นที่เลือก</span><span><i class="r"></i>ผลที่ส่งต่อ</span><span><i class="m"></i>มีตัวเลขหรืองานวิจัยวัดไว้</span><span><i class="c"></i>มีแหล่งกล่าวถึง</span><span><i class="d"></i>สมมติฐาน</span></div>
@@ -95,6 +97,9 @@ body:not([data-view=map]) :is(.chains,#map,.key,#strip,#detail,#topics,.formap),
 <section class="band" id="promiseview"><h2>คำสัญญาและเป้าหมายของรัฐ</h2><p class="cap">“ยังไม่พบ” หมายถึงเราค้นข่าวและเว็บหน่วยงานแล้วไม่เจอ ไม่ได้แปลว่าหน่วยงานไม่ได้ทำ</p>
 <div class="counts" id="pcounts" role="group" aria-label="กรองตามสถานะ"></div><ul id="plist" aria-live="polite"></ul></section>
 <section class="band" id="rightview"><h2>ช่วยเรื่องอะไรได้บ้าง</h2><p class="cap">เงื่อนไขเปลี่ยนได้ โทรยืนยันกับหน่วยงานก่อนใช้สิทธิทุกครั้ง</p><div class="rights" id="rlist"></div></section>
+<section class="band" id="sourceview"><h2 id="scount"></h2><p class="cap" id="scap"></p>
+<div class="tools"><input id="s-q" type="search" placeholder="ค้นหาชื่อแหล่ง ลิงก์ หรือข้อความ" aria-label="ค้นหาแหล่งข้อมูล"><select id="s-topic" aria-label="ประเด็น"></select><select id="s-kind" aria-label="ชนิดแหล่ง"><option value="">ทุกชนิด</option><option value="primary">ต้นทาง</option><option value="other">ข่าวหรืออ้างต่อ</option></select></div>
+<ul id="slist"></ul></section>
 <section class="band" id="pivotview"><h2 id="ptitle"></h2><p class="cap">ตัวเลขนับจากสิ่งที่เว็บนี้รวบรวมไว้ ไม่ใช่จำนวนทั้งหมดที่มีในประเทศ</p>
 <div class="fields"><label>นับอะไร<select id="p-data"></select></label><label>แถว<select id="p-row"></select></label><label>แถวย่อย<select id="p-sub"></select></label><label>คอลัมน์<select id="p-col"></select></label><label>แสดงเป็น<select id="p-show"></select></label><label>เฉพาะหมวด<select id="p-cat"></select></label><button id="p-swap">สลับแถวกับคอลัมน์</button></div>
 <div class="scroll" id="ptable" tabindex="0" role="region" aria-labelledby="ptitle"></div>
@@ -141,7 +146,7 @@ function daysLeft(iso) {
   return Math.round((last - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
 }
 
-function start(index, sources, links, topics, promises, rights) {
+function start(index, sources, links, topics, promises, rights, archive) {
   const byId = Object.fromEntries(topics.map((t) => [t.id, t]));
   const chains = index.chains;
   const map = $('map');
@@ -346,11 +351,12 @@ function start(index, sources, links, topics, promises, rights) {
   const pivot = startPivot({ sources, links, topics, byId, srcHtml, openTopic });
   drawPromises({ promises, byId, srcHtml, openTopic });
   drawRights({ rights, byId, srcHtml, openTopic });
+  drawSources({ sources, archive, links, topics, promises, rights, byId });
 
   function fromHash() {
     const id = location.hash.slice(1);
     const [name, query] = id.split('?');
-    const view = ['promises', 'rights', 'pivot'].includes(name) ? name : 'map';
+    const view = ['promises', 'rights', 'pivot', 'sources'].includes(name) ? name : 'map';
     if (document.body.dataset.view !== view) scrollTo(0, 0);
     document.body.dataset.view = view;
     document.querySelectorAll('.views a').forEach((a) => {
@@ -418,6 +424,48 @@ function drawRights({ rights, byId, srcHtml, openTopic }) {
       ${srcHtml(r.sources)}<p class="meta">ตรวจล่าสุด ${thaiDate(r.checked)}</p><button class="jump" data-t="${r.topic}">ดูปัญหา: ${esc(byId[r.topic].name)}</button></article>`;
   }).join('');
   $('rlist').querySelectorAll('.jump').forEach((b) => { b.onclick = () => openTopic(b.dataset.t); });
+}
+
+function drawSources({ sources, archive, links, topics, promises, rights, byId }) {
+  // รวมว่าแต่ละแหล่งถูกใช้กับประเด็นใดและข้อความใด
+  const used = Object.fromEntries(Object.keys(sources).map((k) => [k, { topics: new Set(), texts: [] }]));
+  const add = (item, text, ...ids) => item.sources.forEach((k) => {
+    ids.forEach((id) => used[k].topics.add(id));
+    used[k].texts.push(text);
+  });
+  for (const t of topics) {
+    add(t, `${t.headline.value} ${t.headline.caption}`, t.id);
+    if (t.trend) add(t.trend, `กราฟ: ${t.trend.title}`, t.id);
+    for (const x of [...t.solutions, ...t.research]) add(x, x.text, t.id);
+    for (const e of t.timeline) add(e, `${thaiDate(e.date)}: ${e.text}`, t.id);
+  }
+  for (const l of links) add(l, `${byId[l.from].name} ส่งผลต่อ ${byId[l.to].name}: ${l.text}`, l.from, l.to);
+  for (const p of promises) add(p, `คำสัญญา: ${p.text} ${p.finding}`, p.topic);
+  for (const r of rights) add(r, `สิทธิ: ${r.name}`, r.topic);
+
+  const all = Object.entries(sources);
+  const saved = all.filter(([k]) => archive[k]).length;
+  $('scount').textContent = `แหล่งข้อมูล ${all.length} รายการ`;
+  $('scap').textContent = `มีสำเนาสำรองใน Internet Archive แล้ว ${saved} รายการ สำเนาอาจเก็บคนละวันกับที่เราอ่าน จึงแสดงวันที่ของสำเนาไว้ด้วย`;
+  $('s-topic').innerHTML = `<option value="">ทุกประเด็น</option>${topics.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}`;
+
+  function draw() {
+    const q = $('s-q').value.trim().toLowerCase();
+    const topic = $('s-topic').value;
+    const kind = $('s-kind').value;
+    const found = all.filter(([k, s]) => (!topic || used[k].topics.has(topic))
+      && (!kind || (kind === 'primary') === s.primary)
+      && (!q || [s.name, s.url, ...used[k].texts].join(' ').toLowerCase().includes(q)));
+    $('slist').innerHTML = found.map(([k, s]) => {
+      const copy = archive[k];
+      const texts = [...new Set(used[k].texts)];
+      return `<li class="source"><div><h3>${esc(s.name)}</h3><div class="url">${esc(new URL(s.url).hostname.replace(/^www\./, ''))}</div><p class="cap">${s.primary ? 'ต้นทาง' : 'ข่าวหรืออ้างต่อ'} · บันทึกเมื่อ ${thaiDate(s.found)}</p>
+        <div class="open"><a href="${esc(s.url)}" target="_blank" rel="noopener">เปิดต้นฉบับ</a>${copy ? `<a href="${esc(copy.url)}" target="_blank" rel="noopener">เปิดสำเนา ${thaiDate(copy.date)}</a>` : ''}</div>${copy ? '' : '<p class="cap">ยังไม่มีสำเนาสำรอง</p>'}</div>
+        <div><p class="cap">${[...used[k].topics].map((id) => esc(byId[id].name)).join(' · ')}</p><details><summary>ข้อความในเว็บที่อ้างแหล่งนี้ ${texts.length} ข้อ</summary><ul>${texts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details></div></li>`;
+    }).join('') || '<li>ไม่พบแหล่งที่ตรงกัน ลองใช้คำอื่นหรือล้างตัวกรอง</li>';
+  }
+  for (const id of ['s-q', 's-topic', 's-kind']) $(id).addEventListener('input', draw);
+  draw();
 }
 
 // ตาราง pivot: แต่ละชุดข้อมูลเป็นรายการแบน ๆ ที่มีค่าของทุกมิติ แล้วนับตามแถวและคอลัมน์ที่เลือก
@@ -551,9 +599,9 @@ function startPivot({ sources, links, topics, byId, srcHtml, openTopic }) {
 }
 
 try {
-  const [index, sources, links, promises, rights] = await Promise.all(['index', 'sources', 'links', 'promises', 'rights'].map((name) => load(`${name}.json`)));
+  const [index, sources, links, promises, rights, archive] = await Promise.all(['index', 'sources', 'links', 'promises', 'rights', 'archive'].map((name) => load(`${name}.json`)));
   const topics = await Promise.all(index.topics.map((id) => load(`topics/${id}.json`)));
-  start(index, sources, links, topics, promises, rights);
+  start(index, sources, links, topics, promises, rights, archive);
 } catch (e) {
   console.error(e);
   $('detail').innerHTML = '<h2>โหลดข้อมูลไม่สำเร็จ</h2><p>ลองโหลดหน้านี้ใหม่อีกครั้ง</p>';

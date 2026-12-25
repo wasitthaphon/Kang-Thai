@@ -86,8 +86,12 @@ rights.forEach((r) => {
   checkSources(r.sources, where);
 });
 for (const [key, s] of Object.entries(sources)) {
-  check(/^https?:\/\//.test(s.url) && s.name, `แหล่ง ${key}: ข้อมูลไม่ครบ`);
+  check(/^https?:\/\//.test(s.url) && s.name && DATE.test(s.found), `แหล่ง ${key}: ข้อมูลไม่ครบ`);
   check(used.has(key), `แหล่ง ${key}: ไม่มีที่ใช้`);
+}
+for (const [key, a] of Object.entries(read('archive.json'))) {
+  check(sources[key], `สำเนา ${key}: ไม่มีแหล่งนี้`);
+  check(a.url?.startsWith('https://web.archive.org/web/') && DATE.test(a.date), `สำเนา ${key}: ข้อมูลไม่ครบ`);
 }
 
 if (process.argv.includes('--links')) {

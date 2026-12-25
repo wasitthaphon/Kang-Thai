@@ -2,711 +2,853 @@
  "amarin": {
   "name": "Amarin Spotlight 2569",
   "url": "https://www.amarintv.com/spotlight/sustainability/565125",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "infq": {
   "name": "อินโฟเควสท์ 12 ธ.ค. 2569",
   "url": "https://www.infoquest.co.th/2026/692774",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "air": {
   "name": "Asia News Network 22 ก.ย. 2569",
   "url": "https://asianews.network/?p=302742",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "pier": {
   "name": "PIER Research Brief พ.ค. 2569",
   "url": "https://thaipublica.org/2026/05/pier-research-brief-5-2569/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "p247": {
   "name": "PIER Discussion Paper 247",
   "url": "https://econpapers.repec.org/RePEc:pui:dpaper:247",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "tgh": {
   "name": "Think Global Health",
   "url": "https://www.thinkglobalhealth.org/article/tangled-problem-sugarcane-burning-thailand",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "sei": {
   "name": "Stockholm Environment Institute",
   "url": "https://www.sei.org/features/crushing-burden-small-scale-sugar-cane-farmers-bear-the-costs-of-thailands-bioeconomy-drive/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "fd": {
   "name": "Thai PBS Policy Watch 6 พ.ค. 2569",
   "url": "https://policywatch.thaipbs.or.th/article/agriculture-60",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "bot9": {
   "name": "ธปท. รายงานประจำปี 2567",
   "url": "https://www.bot.or.th/th/research-and-publications/reports/annual-report/report-2024/box09.html",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "soc": {
   "name": "ภาวะสังคมไทย Q3/2569 (ThaiPublica)",
   "url": "https://thaipublica.org/2026/11/nesdc-thailand-social-outlook-q3-2026-household-debt-gen-y-renting/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "imf": {
   "name": "IMF Selected Issues 2025",
   "url": "https://www.imf.org/-/media/files/publications/selected-issues-papers/2025/english/sipea2025055.pdf",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "bot3": {
   "name": "ธปท. รายงานประจำปี 2568",
   "url": "https://www.bot.or.th/th/research-and-publications/reports/annual-report/report-2025/box03.html",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "pop": {
   "name": "SDG Move สรุปรายงานมหิดล ม.ค. 2569",
   "url": "https://www.sdgmove.com/2026/01/20/thailand-population-2026-low-birth-rate/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "ipsr": {
   "name": "ม.มหิดล สถานการณ์ประชากรไทย 2569",
   "url": "https://ipsr.mahidol.ac.th/wp-content/uploads/2026/01/612-Thai-Pop-Situation-2569-update.pdf",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "imfa": {
   "name": "The Nation ต.ค. 2569",
   "url": "https://www.nationthailand.com/business/economy/40072138",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "kid": {
   "name": "ไทยรัฐมันนี่ อ้าง TDRI ก.ค. 2567",
   "url": "https://www.thairath.co.th/money/economics/thai_economics/2800118",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "eef": {
   "name": "กสศ. พ.ค. 2569",
   "url": "https://www.eef.or.th/news-220526/",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "why": {
   "name": "แนวหน้า อ้างรายงาน กสศ. ม.ค. 2569",
   "url": "https://www.naewna.com/local/940895",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "inter": {
   "name": "Thai PBS Policy Watch",
   "url": "https://policywatch.thaipbs.or.th/article/economy-304",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "pisa": {
   "name": "Khaosod English 18 ก.ย. 2569",
   "url": "https://www.khaosodenglish.com/news/2026/09/18/thai-students-improve-in-pisa-2025-but-remain-below-oecd-average/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "skm": {
   "name": "The Nation 10 ก.ย. 2569",
   "url": "https://www.nationthailand.com/news/policy/40070867",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "wbs": {
   "name": "ธนาคารโลก ก.พ. 2567",
   "url": "https://www.worldbank.org/en/country/thailand/publication/fostering-foundational-skills-in-thailand",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "poor": {
   "name": "Thai PBS Policy Watch",
   "url": "https://policywatch.thaipbs.or.th/article/life-331",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "wir": {
   "name": "Thai PBS Policy Watch อ้าง WIR 2026",
   "url": "https://policywatch.thaipbs.or.th/article/economy-210",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "gini": {
   "name": "ฐานเศรษฐกิจ อ้าง สศช. ก.ย. 2568",
   "url": "https://www.thansettakij.com/economy/639432",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "hy": {
   "name": "ThaiPublica สมุดปกขาวหาดใหญ่ พ.ค. 2569",
   "url": "https://thaipublica.org/2026/05/hatyai-flood-systemic-failure-analysis/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "wat": {
   "name": "กรุงเทพธุรกิจ ธ.ค. 2569",
   "url": "https://www.bangkokbiznews.com/economics/1265046",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "agr": {
   "name": "มติชน อ้างหอการค้าไทย ต.ค. 2567",
   "url": "https://www.matichon.co.th/economy/news_4868228",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "wb": {
   "name": "ธนาคารโลก ประเทศไทย",
   "url": "https://www.worldbank.org/ext/en/country/thailand",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "wbr": {
   "name": "ธนาคารโลก ก.ย. 2569",
   "url": "https://www.worldbank.org/en/news/press-release/2026/09/03/world-bank-group-report-identifies-new-engines-for-thailand-s-next-phase-of-growth",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "gdp": {
   "name": "THE STANDARD พ.ย. 2569",
   "url": "https://thestandard.co/thailand-gdp-q3-growth-potential/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "cpi": {
   "name": "ThaiPublica ก.พ. 2569",
   "url": "https://thaipublica.org/2026/02/corruption-perception-index-2025/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "cpw": {
   "name": "Thai PBS Policy Watch",
   "url": "https://policywatch.thaipbs.or.th/article/government-284",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "act": {
   "name": "ThaiPublica 15 ปี ACT พ.ค. 2569",
   "url": "https://thaipublica.org/2026/05/15-years-of-act-thailand-from-watchdog-to-act-ai-why-corruption-keeps-getting-worse/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "road": {
   "name": "Hfocus พ.ย. 2569",
   "url": "https://www.hfocus.org/content/2026/11/40324",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "rth": {
   "name": "สสส. พ.ย. 2569",
   "url": "https://www.thaihealth.or.th/p/1gVvcLup9",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "sc": {
   "name": "เดลินิวส์ 1 ม.ค. 2569",
   "url": "https://www.dailynews.co.th/news/5452065/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "scw": {
   "name": "MGR Online 21 ธ.ค. 2569",
   "url": "https://mgronline.com/crime/detail/9690000119816",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "scl": {
   "name": "ธปท. พ.ค. 2568",
   "url": "https://www.bot.or.th/th/research-and-publications/articles-and-publications/articles/article-20250513.html",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "law": {
   "name": "The Active 25 พ.ย. 2569",
   "url": "https://theactive.thaipbs.or.th/news/law-rights-20261125",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "sen": {
   "name": "Thai PBS 30 พ.ย. 2569",
   "url": "https://www.thaipbs.or.th/news/content/573529",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "iq": {
   "name": "ThaiPublica อ้าง IQAir พ.ย. 2569",
   "url": "https://thaipublica.org/2026/11/infographic-thai-pm25-drops-2-years/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "p70": {
   "name": "ฐานเศรษฐกิจ 10 ธ.ค. 2569",
   "url": "https://www.thansettakij.com/economy/675645",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "ind": {
   "name": "กระทรวงอุตสาหกรรม ก.ย. 2566",
   "url": "https://www.industry.go.th/th/secretary-of-industry/11563",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "cane": {
   "name": "ไทยรัฐ สัดส่วนอ้อยเผา 2568/69",
   "url": "https://www.thairath.co.th/futureperfect/articles/2934653",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "cane2": {
   "name": "BizNews Update อ้าง สอน. พ.ย. 2568",
   "url": "https://www.biznewsupdate.com/2025/11/6869-pm-25.html",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "mor": {
   "name": "Thai PBS Policy Watch พักหนี้ระยะ 2–3",
   "url": "https://policywatch.thaipbs.or.th/article/economy-105",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "morend": {
   "name": "เดลินิวส์ 29 ก.ย. 2569",
   "url": "https://www.dailynews.co.th/news/6231660/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "coop": {
   "name": "ไทยรัฐ 22 ธ.ค. 2569",
   "url": "https://www.thairath.co.th/news/governmentpolicy/2979739",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "hh10": {
   "name": "ไทยรัฐมันนี่ อ้างสภาพัฒน์และ ธปท.",
   "url": "https://www.thairath.co.th/money/economics/thai_economics/2866418",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "hhq4": {
   "name": "สำนักข่าวอิศรา อ้าง ธปท. Q4/2568",
   "url": "https://isranews.org/article/isranews-news/146210-bot-Household-debt-Q4-68-news-2.html",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "sam": {
   "name": "ฐานเศรษฐกิจ 10 ม.ค. 2569",
   "url": "https://www.thansettakij.com/economy/648644",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "samt": {
   "name": "Thai PBS Policy Watch ปิดหนี้ไว",
   "url": "https://policywatch.thaipbs.or.th/article/economy-205",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "born": {
   "name": "ข่าวสด อ้างกรมการปกครอง",
   "url": "https://www.khaosod.co.th/update-news/news_10008966",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "leave": {
   "name": "วารสารวุฒิสภา กฎหมายลาคลอด",
   "url": "https://web94.senate.go.th/view/386/News/SenateMagazine/399/TH-TH",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "child": {
   "name": "ประชาชาติธุรกิจ ก.ค. 2569",
   "url": "https://www.prachachat.net/politics/news-2037636",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "eef25": {
   "name": "กสศ. ม.ค. 2568",
   "url": "https://www.eef.or.th/news-070125/",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "eefjul": {
   "name": "กสศ. ก.ค. 2569",
   "url": "https://www.eef.or.th/news-240769/",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "eefy": {
   "name": "ไทยรัฐ อ้างข้อมูลปี 2568",
   "url": "https://www.thairath.co.th/news/local/bangkok/2934859",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "gps": {
   "name": "OECD Education GPS PISA 2025",
   "url": "https://gpseducation.oecd.org/CountryProfile?primaryCountry=THA&treshold=5&topic=PI",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "pmath": {
   "name": "TheGlobalEconomy คะแนนคณิต PISA",
   "url": "https://www.theglobaleconomy.com/Thailand/pisa_math_scores/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "ses": {
   "name": "งานวิจัยธรรมศาสตร์ ใน Development Economic Review 2568",
   "url": "https://so06.tci-thaijo.org/index.php/NER/article/download/287480/191364/1275837",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "pov": {
   "name": "แนวหน้า อ้าง สศช. 9 ต.ค. 2569",
   "url": "https://www.naewna.com/n/like-learn/104883/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "povold": {
   "name": "โพสต์ทูเดย์ อ้าง สศช. ก.ย. 2568",
   "url": "https://www.posttoday.com/smart-city/730744",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "hyplan": {
   "name": "Spacebar 22 ต.ค. 2569",
   "url": "https://spacebar.th/business/unveiling-fight-against-devastating-hat-yai-floods-55-billion-baht",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "hybud": {
   "name": "แนวหน้า ไทม์ไลน์งบหาดใหญ่",
   "url": "https://www.naewna.com/politic/976387",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "nwrc": {
   "name": "ไทยรัฐ 22 ก.ย. 2569",
   "url": "https://www.thairath.co.th/news/politic/2961285",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "oecd": {
   "name": "เดลินิวส์ 12 ธ.ค. 2569",
   "url": "https://www.dailynews.co.th/news/6433183/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "whis": {
   "name": "MGR Online 16 พ.ย. 2569",
   "url": "https://mgronline.com/politics/detail/9690000109529",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "gdpy": {
   "name": "FocusEconomics GDP ไทย",
   "url": "https://www.focus-economics.com/country-indicator/thailand/gdp",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "gdpq": {
   "name": "The Reporter Asia ธ.ค. 2569",
   "url": "https://thereporter.asia/2026/12/thai-gdp-q3-2569-forecast-2570/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "road65": {
   "name": "รายงานความปลอดภัยทางถนนไทย ปี 2565",
   "url": "https://www.rswgsthai.com/file/download/Thailand%20Status%20Report%202024.pdf",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "roadc": {
   "name": "กรุงเทพธุรกิจ 15 ธ.ค. 2569",
   "url": "https://www.bangkokbiznews.com/lifestyle/judprakai/1264706",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "refund": {
   "name": "แนวหน้า กฎกระทรวงคืนเงิน 2569",
   "url": "https://www.naewna.com/relation/971663",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "tcc": {
   "name": "สภาองค์กรของผู้บริโภค 17 เม.ย. 2569",
   "url": "https://www.tcc.or.th/cyber-law-slow-relief/",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-24"
  },
  "s120": {
   "name": "THE STANDARD อ้าง ACSC 2569",
   "url": "https://thestandard.co/cybercrime-statistics-thailand-2025/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-24"
  },
  "hosp3": {
   "name": "Thai PBS Policy Watch งบบัตรทอง ตอน 3",
   "url": "https://policywatch.thaipbs.or.th/article/life-394",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "hosp2": {
   "name": "Thai PBS Policy Watch งบบัตรทอง ตอน 2",
   "url": "https://policywatch.thaipbs.or.th/article/life-392",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "hospw": {
   "name": "Hfocus 23 พ.ย. 2569",
   "url": "https://www.hfocus.org/content/2026/11/40367",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "fis1": {
   "name": "Thai PBS Policy Watch 18 ธ.ค. 2569",
   "url": "https://policywatch.thaipbs.or.th/article/finance-187",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "fiscab": {
   "name": "เดลินิวส์ มติ ครม. 15 ธ.ค. 2569",
   "url": "https://www.dailynews.co.th/news/6444547/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "fisvat": {
   "name": "ฐานเศรษฐกิจ 14 ธ.ค. 2569",
   "url": "https://www.thansettakij.com/economy/675875",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "pdmo": {
   "name": "สบน. หนี้สาธารณะ มิ.ย. 2569",
   "url": "https://backend.pdmo.go.th/uploads/documents/2026/Jul/20260731181359_8070.pdf",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-25"
  },
  "fisy": {
   "name": "FocusEconomics หนี้สาธารณะไทย",
   "url": "https://www.focus-economics.com/country-indicator/thailand/public-debt/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "welf": {
   "name": "ฐานเศรษฐกิจ อ้าง สศช. 9 ต.ค. 2569",
   "url": "https://www.thansettakij.com/economy/671007",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "bbl": {
   "name": "ธนาคารกรุงเทพ พ.ค. 2569",
   "url": "https://www.bangkokbank.com/content/dam/bangkokbank/business-units/research-report1/blog/2026/en/20260512-thailand-public-debt-en.pdf",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-25"
  },
  "mhser": {
   "name": "สช. รายงานสุขภาพจิต ปีงบ 2557–2567",
   "url": "https://www.nationalhealth.or.th/storage/ebooks_attach/Mental_Health_Category.pdf",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-25"
  },
  "mhjan": {
   "name": "ฐานเศรษฐกิจ ม.ค. 2569",
   "url": "https://www.thansettakij.com/health-wellness/health/648415",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "mhoct": {
   "name": "ฐานเศรษฐกิจ ต.ค. 2568",
   "url": "https://www.thansettakij.com/health-wellness/health/640448",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "mhdec": {
   "name": "เดลินิวส์ 2 ธ.ค. 2569",
   "url": "https://www.dailynews.co.th/articles/6405033/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "mhsep": {
   "name": "ฐานเศรษฐกิจ ก.ย. 2569",
   "url": "https://www.thansettakij.com/health-wellness/669945",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "mhpw": {
   "name": "Thai PBS Policy Watch 22 ต.ค. 2569",
   "url": "https://policywatch.thaipbs.or.th/article/life-398",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "mhgeo": {
   "name": "งานวิจัยอัตราฆ่าตัวตายเชิงพื้นที่ ปี 2553–2562",
   "url": "https://so06.tci-thaijo.org/index.php/hej/article/download/286805/191236/1275096",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-25"
  },
  "nhes": {
   "name": "ข่าวสด ผลสำรวจสุขภาพครั้งที่ 7",
   "url": "https://www.khaosod.co.th/monitor-news/news_10022025",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "nhes6": {
   "name": "ฐานเศรษฐกิจ เทียบสำรวจสุขภาพครั้งที่ 6 กับ 7",
   "url": "https://www.thansettakij.com/health-wellness/wellbeing/637206",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "ncdc": {
   "name": "ฐานเศรษฐกิจ พ.ย. 2569 อ้างรายงาน WHO และ UNDP",
   "url": "https://www.thansettakij.com/health-wellness/health/674108",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "ncdh": {
   "name": "Hfocus 17 ธ.ค. 2569",
   "url": "https://www.hfocus.org/content/2026/12/40630",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "salt": {
   "name": "กรุงเทพธุรกิจ ภาษีความเค็ม ก.พ. 2569",
   "url": "https://www.bangkokbiznews.com/economics/1222133",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "pmh": {
   "name": "Hfocus อ้างกรมอนามัย 11 ธ.ค. 2569",
   "url": "https://www.hfocus.org/content/2026/12/40573",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "nsoi": {
   "name": "สำนักงานสถิติฯ สำรวจแรงงานนอกระบบ 2568",
   "url": "https://www.nso.go.th/nsoweb/storage/survey_detail/2026/20251126091907_74347.pdf",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-25"
  },
  "nsoe": {
   "name": "สำนักงานสถิติฯ ผู้สูงอายุนอกระบบ 2568",
   "url": "https://www.nso.go.th/nsoweb/storage/survey_detail/2026/20260402160956_83051.pdf",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-25"
  },
  "infp": {
   "name": "Thai PBS Policy Watch อ้าง PIER 26 พ.ย. 2569",
   "url": "https://policywatch.thaipbs.or.th/article/economy-321",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "nsf": {
   "name": "กรุงเทพธุรกิจ กอช. ต.ค. 2569",
   "url": "https://www.bangkokbiznews.com/economics/1258040",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "was1": {
   "name": "Thai PBS Policy Watch อ้าง สศช. 23 พ.ย. 2569",
   "url": "https://policywatch.thaipbs.or.th/article/environment-243",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "was2": {
   "name": "Thai PBS Policy Watch 11 ธ.ค. 2569",
   "url": "https://policywatch.thaipbs.or.th/article/environment-252",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "waslaw": {
   "name": "โพสต์ทูเดย์ 20 ธ.ค. 2569",
   "url": "https://www.posttoday.com/politics/753578",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "wasaml": {
   "name": "ไทยรัฐ 29 ต.ค. 2569",
   "url": "https://www.thairath.co.th/news/politic/2969095",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "fac": {
   "name": "ประชาชาติธุรกิจ อ้างศูนย์วิจัยกสิกรไทย ส.ค. 2569",
   "url": "https://www.prachachat.net/finance/news-2045756",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "facq": {
   "name": "Thai PBS Policy Watch อ้าง สศช. พ.ค. 2569",
   "url": "https://policywatch.thaipbs.or.th/article/investment-136",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "fac67": {
   "name": "ไทยรัฐมันนี่ อ้าง สสว. พ.ค. 2568",
   "url": "https://www.thairath.co.th/money/economics/thai_economics/2861272",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "cn": {
   "name": "ฐานเศรษฐกิจ 2 ก.ย. 2569",
   "url": "https://www.thansettakij.com/economy/668000",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "duty": {
   "name": "กรมประชาสัมพันธ์ 17 ก.ย. 2569",
   "url": "https://prd.go.th/main/article/5f7161bd-ffd3-43ce-a715-a420a57a491a",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-25"
  },
  "duty30": {
   "name": "กรุงเทพธุรกิจ พ.ย. 2569",
   "url": "https://www.bangkokbiznews.com/economics/1260379",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "kok1": {
   "name": "Thai PBS 5 พ.ย. 2569",
   "url": "https://www.thaipbs.or.th/news/content/572238",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "kok2": {
   "name": "Thai PBS Policy Watch 24 พ.ย. 2569",
   "url": "https://policywatch.thaipbs.or.th/article/environment-244",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "kok3": {
   "name": "The Nation ธ.ค. 2569",
   "url": "https://www.nationthailand.com/news/general/40074789",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "kokw": {
   "name": "ไทยรัฐ 16 ธ.ค. 2569",
   "url": "https://www.thairath.co.th/news/politic/2978560",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "r1oct": {
   "name": "สยามรัฐ 26 ต.ค. 2569",
   "url": "https://siamrath.co.th/agriculture/331303",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "kokmap": {
   "name": "สยามรัฐ 16 ธ.ค. 2569",
   "url": "https://siamrath.co.th/agriculture/342200",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "koksoil": {
   "name": "Thai PBS 17 ธ.ค. 2569",
   "url": "https://www.thaipbs.or.th/news/content/574377",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "duty17": {
   "name": "ฐานเศรษฐกิจ 24 ธ.ค. 2569",
   "url": "https://www.thansettakij.com/social-biz/676540",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "waslaw2": {
   "name": "มติชน 20 ธ.ค. 2569",
   "url": "https://www.matichon.co.th/economy/news_6020594",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "stack": {
   "name": "Hfocus 1 ธ.ค. 2569",
   "url": "https://www.hfocus.org/content/2026/12/40470",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "ocsb": {
   "name": "สำนักงานคณะกรรมการอ้อยและน้ำตาลทราย",
   "url": "https://www.ocsb.go.th/news/54900",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-25"
  },
  "airlaw": {
   "name": "ฐานเศรษฐกิจ 12 ธ.ค. 2569",
   "url": "https://www.thansettakij.com/economy/675764",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "iptarget": {
   "name": "The Coverage 29 ต.ค. 2569",
   "url": "https://www.thecoverage.info/news/content/12464",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "iprate": {
   "name": "Hfocus 30 ต.ค. 2569",
   "url": "https://www.hfocus.org/content/2026/10/40081",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "bribe": {
   "name": "กรุงเทพธุรกิจ 2 ธ.ค. 2569",
   "url": "https://www.bangkokbiznews.com/economics/1263234",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "kidreg": {
   "name": "PPTV เงินอุดหนุนบุตร 2569",
   "url": "https://www.pptvhd36.com/news/%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%A1/264333",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "kidpay": {
   "name": "กรมประชาสัมพันธ์ 5 พ.ย. 2569",
   "url": "https://prd.go.th/main/article/f858fbd3-8b8f-4e3c-9a01-a2aa05720552",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-25"
  },
  "debtbot": {
   "name": "ธปท. โครงการปิดหนี้ไว ไปต่อได้",
   "url": "https://www.bot.or.th/th/cleardebt.html",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-25"
  },
  "debtend": {
   "name": "แนวหน้า ข่าวจาก SAM 5 พ.ย. 2569",
   "url": "https://www.naewna.com/n/pr-news/150675/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "amlo": {
   "name": "ปปง. ระบบคุ้มครองสิทธิผู้เสียหาย",
   "url": "https://khumkrongsit.amlo.go.th/",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-25"
  },
  "amlostep": {
   "name": "เดลินิวส์ 11 ส.ค. 2569",
   "url": "https://www.dailynews.co.th/news/6099742/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "amlodoc": {
   "name": "สภาองค์กรของผู้บริโภค ขั้นตอนขอเงินคืน",
   "url": "https://www.tcc.or.th/tcc_media/amlo-refund-process/",
-  "primary": true
+  "primary": true,
+  "found": "2569-12-25"
  },
  "aoc": {
   "name": "ฐานเศรษฐกิจ ขั้นตอนแจ้ง 1441",
   "url": "https://www.thansettakij.com/technology/638883",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "leavepay": {
   "name": "ฐานเศรษฐกิจ กฎหมายลาคลอดใหม่",
   "url": "https://www.thansettakij.com/economy/645895",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "leavedad": {
   "name": "Sanook เงื่อนไขลาคลอด 120 วัน",
   "url": "https://www.sanook.com/news/9855542/",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "nsfjoin": {
   "name": "โพสต์ทูเดย์ 23 พ.ย. 2569",
   "url": "https://www.posttoday.com/business/752362",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "m40": {
   "name": "Thai PBS Policy Watch มาตรา 40",
   "url": "https://policywatch.thaipbs.or.th/article/life-245",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "m40pay": {
   "name": "กรุงเทพธุรกิจ 22 ต.ค. 2569",
   "url": "https://www.bangkokbiznews.com/news/1257515",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  },
  "h1323": {
   "name": "โพสต์ทูเดย์ 3 มี.ค. 2569",
   "url": "https://www.posttoday.com/smart-life/738791",
-  "primary": false
+  "primary": false,
+  "found": "2569-12-25"
  }
 }
