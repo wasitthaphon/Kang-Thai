@@ -1,4 +1,4 @@
-// เก็บลิงก์สำเนาของแหล่งอ้างอิงใน Internet Archive: node scripts/archive.mjs [--find] [--limit=จำนวน]
+// เก็บลิงก์สำเนาของแหล่งอ้างอิงใน Internet Archive: node scripts/archive.mjs [--find] [--minutes=75]
 // --find หาเฉพาะสำเนาที่มีอยู่แล้ว ไม่ขอเก็บใหม่
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -6,15 +6,23 @@ const at = (name) => new URL(`../data/${name}.json`, import.meta.url);
 const read = (name) => JSON.parse(readFileSync(at(name), 'utf8'));
 const sources = read('sources');
 const archive = read('archive');
-const limit = Number(process.argv.find((a) => a.startsWith('--limit='))?.slice(8) ?? Infinity);
+const minutes = Number(process.argv.find((a) => a.startsWith('--minutes='))?.slice(10) ?? 75);
+const deadline = Date.now() + minutes * 60000;
 const wait = (seconds) => new Promise((done) => { setTimeout(done, seconds * 1000); });
 
-// Internet Archive จำกัดจำนวนคำขอต่อนาที จึงเว้นช่วงแล้วลองใหม่เมื่อถูกปฏิเสธชั่วคราว
+// Internet Archive ปฏิเสธการเชื่อมต่อเมื่อขอถี่เกินไป จึงทำทีละรายการและพักก่อนลองใหม่
 async function get(url, seconds) {
   for (let turn = 1; ; turn += 1) {
-    const res = await fetch(url, { signal: AbortSignal.timeout(seconds * 1000) });
-    if (![429, 503].includes(res.status) || turn === 3) return res;
-    await wait(30 * turn);
+    let problem;
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(seconds * 1000) });
+      if (![429, 502, 503, 504].includes(res.status)) return res;
+      problem = res.status;
+    } catch (e) {
+      problem = e.cause?.code ?? e.name;
+    }
+    if (turn === 3) throw new Error(`Internet Archive ไม่ตอบ (${problem})`);
+    await wait(60 * turn);
   }
 }
 
@@ -24,11 +32,10 @@ function entry(stamp, url) {
 }
 
 async function find(url) {
-  const query = new URLSearchParams({ url, output: 'json', filter: 'statuscode:200', fl: 'timestamp', limit: '-1' });
-  const res = await get(`https://web.archive.org/cdx/search/cdx?${query}`, 40);
-  if (!res.ok) throw new Error(`ค้นหาไม่ได้ (${res.status})`);
-  const rows = JSON.parse(await res.text() || '[]');
-  return rows[1] && entry(rows[1][0], url);
+  const now = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
+  const res = await get(`https://archive.org/wayback/available?${new URLSearchParams({ url, timestamp: now })}`, 30);
+  const copy = (await res.json()).archived_snapshots?.closest;
+  return copy?.available && copy.status === '200' ? entry(copy.timestamp, url) : null;
 }
 
 async function save(url) {
@@ -38,26 +45,32 @@ async function save(url) {
   return entry(stamp, url);
 }
 
-for (const key of Object.keys(archive)) if (!sources[key]) delete archive[key];
-const queue = Object.entries(sources).filter(([key]) => !archive[key]).slice(0, limit);
-const total = queue.length;
-let failed = 0;
-
-async function worker() {
-  for (let job = queue.shift(); job; job = queue.shift()) {
-    const [key, { url }] = job;
-    try {
-      const copy = await find(url) ?? (process.argv.includes('--find') ? null : await save(url));
-      if (!copy) throw new Error('ยังไม่มีสำเนา');
-      archive[key] = copy;
-    } catch (e) {
-      failed += 1;
-      console.warn(`${key}: ${e.message}`);
+async function run(name, action, pause) {
+  let done = 0;
+  let missesInRow = 0;
+  for (const [key, { url }] of Object.entries(sources)) {
+    if (archive[key]) continue;
+    if (Date.now() > deadline || missesInRow === 8) {
+      console.warn(`${name}: หยุดก่อนครบ รันใหม่เพื่อทำต่อ`);
+      break;
     }
-    await wait(4);
-    writeFileSync(at('archive'), `${JSON.stringify(archive, Object.keys(sources).concat('url', 'date'), 1)}\n`);
+    try {
+      const copy = await action(url);
+      missesInRow = 0;
+      if (copy) {
+        archive[key] = copy;
+        done += 1;
+        writeFileSync(at('archive'), `${JSON.stringify(archive, [...Object.keys(sources), 'url', 'date'], 1)}\n`);
+      }
+    } catch (e) {
+      missesInRow += 1;
+      console.warn(`${name} ${key}: ${e.message}`);
+    }
+    await wait(pause);
   }
+  console.log(`${name}: ได้เพิ่ม ${done} รวม ${Object.keys(archive).length} จาก ${Object.keys(sources).length} แหล่ง`);
 }
 
-await Promise.all([worker(), worker()]);
-console.log(`เก็บลิงก์สำเนาเพิ่ม ${total - failed} จาก ${total} แหล่ง รวม ${Object.keys(archive).length}`);
+for (const key of Object.keys(archive)) if (!sources[key]) delete archive[key];
+await run('หาสำเนาเดิม', find, 3);
+if (!process.argv.includes('--find')) await run('ขอเก็บใหม่', save, 15);

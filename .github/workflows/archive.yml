@@ -9,13 +9,13 @@ concurrency: archive
 jobs:
   archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/archive.mjs --limit=6
+      - run: node scripts/archive.mjs
       - run: node scripts/validate.mjs
       - name: บันทึกผล
         run: |
