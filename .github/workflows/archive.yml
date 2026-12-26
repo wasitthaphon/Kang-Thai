@@ -1,0 +1,26 @@
+# เก็บสำเนาของแหล่งอ้างอิงใหม่ใน Internet Archive แล้วบันทึกลิงก์ลง data/archive.json
+name: เก็บสำเนาแหล่งข้อมูล
+on:
+  push:
+    branches: [archive-run]
+permissions:
+  contents: write
+concurrency: archive
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/archive.mjs --limit=6
+      - run: node scripts/validate.mjs
+      - name: บันทึกผล
+        run: |
+          git diff --quiet data/archive.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'เพิ่มลิงก์สำเนาแหล่งข้อมูล' data/archive.json
+          git push
