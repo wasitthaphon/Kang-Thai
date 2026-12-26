@@ -7,6 +7,10 @@
   "url": "https://web.archive.org/web/20260516072850/https://thaipublica.org/2026/05/pier-research-brief-5-2569/",
   "date": "2569-05-16"
  },
+ "tgh": {
+  "url": "https://web.archive.org/web/20261226064242/https://www.thinkglobalhealth.org/article/tangled-problem-sugarcane-burning-thailand",
+  "date": "2569-12-26"
+ },
  "bot9": {
   "url": "https://web.archive.org/web/20260813191932/https://www.bot.or.th/th/research-and-publications/reports/annual-report/report-2024/box09.html",
   "date": "2569-08-13"
@@ -22,6 +26,10 @@
  "bot3": {
   "url": "https://web.archive.org/web/20260809081322/https://www.bot.or.th/th/research-and-publications/reports/annual-report/report-2025/box03.html",
   "date": "2569-08-09"
+ },
+ "ipsr": {
+  "url": "https://web.archive.org/web/20261206111921/https://ipsr.mahidol.ac.th/wp-content/uploads/2026/01/612-Thai-Pop-Situation-2569-update.pdf",
+  "date": "2569-12-06"
  },
  "imfa": {
   "url": "https://web.archive.org/web/20261013044043/https://www.nationthailand.com/business/economy/40072138",
@@ -207,6 +215,10 @@
   "url": "https://web.archive.org/web/20260618052830/https://thestandard.co/cybercrime-statistics-thailand-2025/",
   "date": "2569-06-18"
  },
+ "hosp3": {
+  "url": "https://web.archive.org/web/20261024212814/https://policywatch.thaipbs.or.th/article/life-394",
+  "date": "2569-10-24"
+ },
  "hosp2": {
   "url": "https://web.archive.org/web/20261017145747/https://policywatch.thaipbs.or.th/article/life-392",
   "date": "2569-10-17"
@@ -267,6 +279,14 @@
   "url": "https://web.archive.org/web/20260617131644/https://www.nso.go.th/nsoweb/storage/survey_detail/2026/20251126091907_74347.pdf",
   "date": "2569-06-17"
  },
+ "nsoe": {
+  "url": "https://web.archive.org/web/20260615044557/https://www.nso.go.th/nsoweb/storage/survey_detail/2026/20260402160956_83051.pdf",
+  "date": "2569-06-15"
+ },
+ "infp": {
+  "url": "https://web.archive.org/web/20261203050906/https://policywatch.thaipbs.or.th/article/economy-321",
+  "date": "2569-12-03"
+ },
  "nsf": {
   "url": "https://web.archive.org/web/20261028055124/https://www.bangkokbiznews.com/economics/1258040",
   "date": "2569-10-28"
@@ -307,6 +327,10 @@
   "url": "https://web.archive.org/web/20261124133913/https://policywatch.thaipbs.or.th/article/environment-244",
   "date": "2569-11-24"
  },
+ "kok3": {
+  "url": "https://web.archive.org/web/20261220131043/https://www.nationthailand.com/news/general/40074789",
+  "date": "2569-12-20"
+ },
  "kokw": {
   "url": "https://web.archive.org/web/20261222053636/https://www.thairath.co.th/news/politic/2978560",
   "date": "2569-12-22"
@@ -322,6 +346,10 @@
  "waslaw2": {
   "url": "https://web.archive.org/web/20261221195802/https://www.matichon.co.th/economy/news_6020594",
   "date": "2569-12-21"
+ },
+ "airlaw": {
+  "url": "https://web.archive.org/web/20261217070421/https://www.thansettakij.com/economy/675764",
+  "date": "2569-12-17"
  },
  "bribe": {
   "url": "https://web.archive.org/web/20261203024001/https://www.bangkokbiznews.com/economics/1263234",
@@ -350,6 +378,14 @@
  "leavepay": {
   "url": "https://web.archive.org/web/20260224211656/https://www.thansettakij.com/economy/645895",
   "date": "2569-02-24"
+ },
+ "leavedad": {
+  "url": "https://web.archive.org/web/20251111161118/https://www.sanook.com/news/9855542/",
+  "date": "2568-11-11"
+ },
+ "nsfjoin": {
+  "url": "https://web.archive.org/web/20261203084929/https://www.posttoday.com/business/752362",
+  "date": "2569-12-03"
  },
  "m40": {
   "url": "https://web.archive.org/web/20260716013412/https://policywatch.thaipbs.or.th/article/life-245",
