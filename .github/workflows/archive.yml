@@ -2,9 +2,14 @@
 name: เก็บสำเนาแหล่งข้อมูล
 on:
   push:
-    branches: [archive-run]
+    branches: [main]
+    paths: [data/sources.json, scripts/archive.mjs]
+  schedule:
+    - cron: '17 19 * * 6' # ตีสองของวันอาทิตย์ตามเวลาไทย
+  workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency: archive
 jobs:
   archive:
@@ -23,4 +28,9 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'เพิ่มลิงก์สำเนาแหล่งข้อมูล' data/archive.json
+          git pull --rebase
           git push
+          # การ push จาก Actions ไม่ทำให้ Pages สร้างเว็บใหม่เอง
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}

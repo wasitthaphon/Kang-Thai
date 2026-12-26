@@ -446,7 +446,7 @@ function drawSources({ sources, archive, links, topics, promises, rights, byId }
   const all = Object.entries(sources);
   const saved = all.filter(([k]) => archive[k]).length;
   $('scount').textContent = `แหล่งข้อมูล ${all.length} รายการ`;
-  $('scap').textContent = !saved ? 'ยังไม่ได้เก็บสำเนาของหน้าเว็บเหล่านี้ ถ้าหน้าเดิมหาย ลิงก์จะเปิดไม่ได้' : `มีสำเนาสำรองใน Internet Archive แล้ว ${saved} รายการ สำเนาอาจเก็บคนละวันกับที่เราอ่าน จึงแสดงวันที่ของสำเนาไว้ด้วย`;
+  $('scap').textContent = !saved ? 'ยังไม่ได้เก็บสำเนาของหน้าเว็บเหล่านี้ ถ้าหน้าเดิมหาย ลิงก์จะเปิดไม่ได้' : `มีสำเนาสำรองใน Internet Archive แล้ว ${saved} รายการ ระบบจะลองเก็บส่วนที่เหลือทุกสัปดาห์ สำเนาอาจเก็บคนละวันกับที่เราอ่าน จึงแสดงวันที่ของสำเนาไว้ด้วย`;
   $('s-topic').innerHTML = `<option value="">ทุกประเด็น</option>${topics.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}`;
 
   function draw() {

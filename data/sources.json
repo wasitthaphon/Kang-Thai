@@ -171,7 +171,8 @@
   "name": "ธนาคารโลก ประเทศไทย",
   "url": "https://www.worldbank.org/ext/en/country/thailand",
   "primary": true,
-  "found": "2569-12-24"
+  "found": "2569-12-24",
+  "live": true
  },
  "wbr": {
   "name": "ธนาคารโลก ก.ย. 2569",
@@ -357,13 +358,15 @@
   "name": "OECD Education GPS PISA 2025",
   "url": "https://gpseducation.oecd.org/CountryProfile?primaryCountry=THA&treshold=5&topic=PI",
   "primary": true,
-  "found": "2569-12-24"
+  "found": "2569-12-24",
+  "live": true
  },
  "pmath": {
   "name": "TheGlobalEconomy คะแนนคณิต PISA",
   "url": "https://www.theglobaleconomy.com/Thailand/pisa_math_scores/",
   "primary": false,
-  "found": "2569-12-24"
+  "found": "2569-12-24",
+  "live": true
  },
  "ses": {
   "name": "งานวิจัยธรรมศาสตร์ ใน Development Economic Review 2568",
@@ -417,7 +420,8 @@
   "name": "FocusEconomics GDP ไทย",
   "url": "https://www.focus-economics.com/country-indicator/thailand/gdp",
   "primary": false,
-  "found": "2569-12-24"
+  "found": "2569-12-24",
+  "live": true
  },
  "gdpq": {
   "name": "The Reporter Asia ธ.ค. 2569",
@@ -501,7 +505,8 @@
   "name": "FocusEconomics หนี้สาธารณะไทย",
   "url": "https://www.focus-economics.com/country-indicator/thailand/public-debt/",
   "primary": false,
-  "found": "2569-12-25"
+  "found": "2569-12-25",
+  "live": true
  },
  "welf": {
   "name": "ฐานเศรษฐกิจ อ้าง สศช. 9 ต.ค. 2569",
@@ -783,7 +788,8 @@
   "name": "ธปท. โครงการปิดหนี้ไว ไปต่อได้",
   "url": "https://www.bot.or.th/th/cleardebt.html",
   "primary": true,
-  "found": "2569-12-25"
+  "found": "2569-12-25",
+  "live": true
  },
  "debtend": {
   "name": "แนวหน้า ข่าวจาก SAM 5 พ.ย. 2569",
@@ -795,7 +801,8 @@
   "name": "ปปง. ระบบคุ้มครองสิทธิผู้เสียหาย",
   "url": "https://khumkrongsit.amlo.go.th/",
   "primary": true,
-  "found": "2569-12-25"
+  "found": "2569-12-25",
+  "live": true
  },
  "amlostep": {
   "name": "เดลินิวส์ 11 ส.ค. 2569",

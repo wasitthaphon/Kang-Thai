@@ -31,14 +31,17 @@ function entry(stamp, url) {
   return { url: `https://web.archive.org/web/${stamp}/${url}`, date };
 }
 
-async function find(url) {
+async function find({ url, live, found }) {
   const now = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
   const res = await get(`https://archive.org/wayback/available?${new URLSearchParams({ url, timestamp: now })}`, 30);
   const copy = (await res.json()).archived_snapshots?.closest;
-  return copy?.available && copy.status === '200' ? entry(copy.timestamp, url) : null;
+  if (!copy?.available || copy.status !== '200') return null;
+  const old = entry(copy.timestamp, url);
+  // หน้าที่เนื้อหาเปลี่ยนเรื่อย ๆ ใช้ได้เฉพาะสำเนาที่ไม่เก่ากว่าวันที่เราอ่าน
+  return live && old.date < found ? null : old;
 }
 
-async function save(url) {
+async function save({ url }) {
   const res = await get(`https://web.archive.org/save/${url}`, 120);
   const stamp = res.url.match(/\/web\/(\d{14})/)?.[1];
   if (!res.ok || !stamp) throw new Error(`เก็บไม่ได้ (${res.status})`);
@@ -48,14 +51,15 @@ async function save(url) {
 async function run(name, action, pause) {
   let done = 0;
   let missesInRow = 0;
-  for (const [key, { url }] of Object.entries(sources)) {
-    if (archive[key]) continue;
+  // สลับลำดับเพื่อไม่ให้แหล่งที่เก็บยากขวางแหล่งอื่นทุกครั้ง
+  const left = Object.keys(sources).filter((key) => !archive[key]).sort(() => Math.random() - 0.5);
+  for (const key of left) {
     if (Date.now() > deadline || missesInRow === 8) {
       console.warn(`${name}: หยุดก่อนครบ รันใหม่เพื่อทำต่อ`);
       break;
     }
     try {
-      const copy = await action(url);
+      const copy = await action(sources[key]);
       missesInRow = 0;
       if (copy) {
         archive[key] = copy;

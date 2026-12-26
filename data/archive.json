@@ -79,10 +79,6 @@
   "url": "https://web.archive.org/web/20241028062128/https://www.matichon.co.th/economy/news_4868228",
   "date": "2567-10-28"
  },
- "wb": {
-  "url": "https://web.archive.org/web/20261213075221/https://www.worldbank.org/ext/en/country/thailand",
-  "date": "2569-12-13"
- },
  "wbr": {
   "url": "https://web.archive.org/web/20261028043749/https://www.worldbank.org/en/news/press-release/2026/09/03/world-bank-group-report-identifies-new-engines-for-thailand-s-next-phase-of-growth",
   "date": "2569-10-28"
@@ -175,14 +171,6 @@
   "url": "https://web.archive.org/web/20260526130701/https://www.thairath.co.th/news/local/bangkok/2934859",
   "date": "2569-05-26"
  },
- "gps": {
-  "url": "https://web.archive.org/web/20210308135009/https://gpseducation.oecd.org/CountryProfile?primaryCountry=THA&treshold=5&topic=PI",
-  "date": "2564-03-08"
- },
- "pmath": {
-  "url": "https://web.archive.org/web/20250907150937/https://www.theglobaleconomy.com/Thailand/pisa_math_scores/",
-  "date": "2568-09-07"
- },
  "pov": {
   "url": "https://web.archive.org/web/20261011165946/https://www.naewna.com/n/like-learn/104883/",
   "date": "2569-10-11"
@@ -198,10 +186,6 @@
  "oecd": {
   "url": "https://web.archive.org/web/20261212110003/https://www.dailynews.co.th/news/6433183/",
   "date": "2569-12-12"
- },
- "gdpy": {
-  "url": "https://web.archive.org/web/20250620184132/https://www.focus-economics.com/country-indicator/thailand/gdp",
-  "date": "2568-06-20"
  },
  "road65": {
   "url": "https://web.archive.org/web/20250805004847/https://www.rswgsthai.com/file/download/Thailand%20Status%20Report%202024.pdf",
@@ -238,10 +222,6 @@
  "pdmo": {
   "url": "https://web.archive.org/web/20260905081929/https://backend.pdmo.go.th/uploads/documents/2026/Jul/20260731181359_8070.pdf",
   "date": "2569-09-05"
- },
- "fisy": {
-  "url": "https://web.archive.org/web/20250807042715/https://www.focus-economics.com/country-indicator/thailand/public-debt/",
-  "date": "2568-08-07"
  },
  "welf": {
   "url": "https://web.archive.org/web/20261011164113/https://www.thansettakij.com/economy/671007",
@@ -354,10 +334,6 @@
  "debtend": {
   "url": "https://web.archive.org/web/20261106220616/https://www.naewna.com/n/pr-news/150675/",
   "date": "2569-11-06"
- },
- "amlo": {
-  "url": "https://web.archive.org/web/20260904201529/https://khumkrongsit.amlo.go.th/",
-  "date": "2569-09-04"
  },
  "amlostep": {
   "url": "https://web.archive.org/web/20260906063446/https://www.dailynews.co.th/news/6099742/",
