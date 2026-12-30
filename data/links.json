@@ -470,5 +470,44 @@
    "wide": -0.01,
    "mobile": -0.01
   }
+ },
+ {
+  "from": "scam",
+  "to": "border",
+  "evidence": "cited",
+  "text": "International Crisis Group ระบุว่าการปราบแหล่งสแกมของไทยอาจมีส่วนเพิ่มความตึงเครียด แต่ไม่ได้ชี้ว่าเป็นเหตุหลัก",
+  "sources": [
+   "cg359"
+  ],
+  "bend": {
+   "wide": 0,
+   "mobile": 0
+  }
+ },
+ {
+  "from": "border",
+  "to": "growth",
+  "evidence": "cited",
+  "text": "International Crisis Group ระบุว่าความขัดแย้งทำให้เศรษฐกิจทั้งสองประเทศเสียหาย แต่เรายังไม่พบตัวเลขว่ากระทบ GDP ไทยเท่าใด",
+  "sources": [
+   "cg359"
+  ],
+  "bend": {
+   "wide": 0.02,
+   "mobile": -0.06
+  }
+ },
+ {
+  "from": "border",
+  "to": "hhdebt",
+  "evidence": "hypothesis",
+  "text": "ผู้ส่งออกที่สระแก้วบางรายรายได้เป็นศูนย์และผ่อนธนาคารไม่ไหว ผลอาจลามถึงหนี้ครัวเรือน แต่ยังไม่พบข้อมูลที่วัดได้",
+  "sources": [
+   "bdsk"
+  ],
+  "bend": {
+   "wide": 0,
+   "mobile": 0
+  }
  }
 ]
