@@ -11,6 +11,10 @@
   "url": "https://web.archive.org/web/20261226064242/https://www.thinkglobalhealth.org/article/tangled-problem-sugarcane-burning-thailand",
   "date": "2569-12-26"
  },
+ "sei": {
+  "url": "https://web.archive.org/web/20260212115442/https://www.sei.org/features/crushing-burden-small-scale-sugar-cane-farmers-bear-the-costs-of-thailands-bioeconomy-drive/",
+  "date": "2569-02-12"
+ },
  "fd": {
   "url": "https://web.archive.org/web/20261226064811/https://policywatch.thaipbs.or.th/article/agriculture-60",
   "date": "2569-12-26"
@@ -315,6 +319,10 @@
   "url": "https://web.archive.org/web/20261028055124/https://www.bangkokbiznews.com/economics/1258040",
   "date": "2569-10-28"
  },
+ "was1": {
+  "url": "https://web.archive.org/web/20261226231212/https://policywatch.thaipbs.or.th/article/environment-243",
+  "date": "2569-12-26"
+ },
  "was2": {
   "url": "https://web.archive.org/web/20261211130627/https://policywatch.thaipbs.or.th/article/environment-252",
   "date": "2569-12-11"
@@ -366,6 +374,10 @@
  "kokmap": {
   "url": "https://web.archive.org/web/20261218071128/https://siamrath.co.th/agriculture/342200",
   "date": "2569-12-18"
+ },
+ "koksoil": {
+  "url": "https://web.archive.org/web/20261219195715/https://www.thaipbs.or.th/news/content/574377",
+  "date": "2569-12-19"
  },
  "waslaw2": {
   "url": "https://web.archive.org/web/20261221195802/https://www.matichon.co.th/economy/news_6020594",
@@ -426,5 +438,29 @@
  "h1323": {
   "url": "https://web.archive.org/web/20260315070121/https://www.posttoday.com/smart-life/738791",
   "date": "2569-03-15"
+ },
+ "cg359": {
+  "url": "https://web.archive.org/web/20261206055302/https://www.crisisgroup.org/rpt/asia-pacific/thailand-cambodia/359-toward-thaw-cambodia-thailand-border-conflict",
+  "date": "2569-12-06"
+ },
+ "bdtrade": {
+  "url": "https://web.archive.org/web/20260915165755/https://www.thansettakij.com/economy/trade-agriculture/668635",
+  "date": "2569-09-15"
+ },
+ "bdsk": {
+  "url": "https://web.archive.org/web/20260824020238/https://www.springnews.co.th/news/hot-issue/864294",
+  "date": "2569-08-24"
+ },
+ "bdmine": {
+  "url": "https://web.archive.org/web/20251016110937/https://www.thestar.com.my/aseanplus/aseanplus-news/2025/10/16/landmines-that-sparked-the-thai-cambodia-clash-were-likely-newly-laid-experts-say",
+  "date": "2568-10-16"
+ },
+ "bdcsis": {
+  "url": "https://web.archive.org/web/20261223112814/https://www.csis.org/analysis/fraud-frontlines-scam-centers-caught-cambodia-thailand-conflict",
+  "date": "2569-12-23"
+ },
+ "bdmay": {
+  "url": "https://web.archive.org/web/20260515175928/https://www.csis.org/blogs/latest-southeast-asia/latest-southeast-asia-border-row-threatens-topple-thai-government",
+  "date": "2569-05-15"
  }
 }
