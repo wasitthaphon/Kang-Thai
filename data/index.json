@@ -1,5 +1,5 @@
 {
- "updated": "2569-12-25",
+ "updated": "2569-12-30",
  "topics": [
   "pm25",
   "burning",
@@ -21,7 +21,8 @@
   "informal",
   "waste",
   "factory",
-  "river"
+  "river",
+  "border"
  ],
  "chains": [
   {
@@ -68,6 +69,14 @@
     "mental",
     "growth",
     "fiscal"
+   ]
+  },
+  {
+   "name": "จากสแกมถึงชายแดน",
+   "path": [
+    "scam",
+    "border",
+    "growth"
    ]
   }
  ]

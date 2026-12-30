@@ -857,5 +857,83 @@
   "url": "https://www.posttoday.com/smart-life/738791",
   "primary": false,
   "found": "2569-12-25"
+ },
+ "cg359": {
+  "name": "International Crisis Group รายงาน 359 ต.ค. 2569",
+  "url": "https://www.crisisgroup.org/rpt/asia-pacific/thailand-cambodia/359-toward-thaw-cambodia-thailand-border-conflict",
+  "primary": true,
+  "found": "2569-12-30"
+ },
+ "bdtrade": {
+  "name": "ฐานเศรษฐกิจ 10 ก.ย. 2569",
+  "url": "https://www.thansettakij.com/economy/trade-agriculture/668635",
+  "primary": false,
+  "found": "2569-12-30"
+ },
+ "bdcust": {
+  "name": "ผู้จัดการออนไลน์ 11 มี.ค. 2569 อ้างศุลกากรกัมพูชา",
+  "url": "https://mgronline.com/indochina/detail/9690000023961",
+  "primary": false,
+  "found": "2569-12-30"
+ },
+ "bdsk": {
+  "name": "Spring News ก.ค. 2569",
+  "url": "https://www.springnews.co.th/news/hot-issue/864294",
+  "primary": false,
+  "found": "2569-12-30"
+ },
+ "bdmou": {
+  "name": "PPTV 29 ธ.ค. 2569",
+  "url": "https://www.pptvhd36.com/news/%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%A1/289254",
+  "primary": false,
+  "found": "2569-12-30"
+ },
+ "bdgate": {
+  "name": "The Nation 24 ธ.ค. 2569",
+  "url": "https://www.nationthailand.com/news/politics/40075020",
+  "primary": false,
+  "found": "2569-12-30"
+ },
+ "bdguilin": {
+  "name": "กระทรวงการต่างประเทศจีน 28 ธ.ค. 2569",
+  "url": "https://www.mfa.gov.cn/eng/xw/zyxw/202612/t20261228_12087574.html",
+  "primary": true,
+  "found": "2569-12-30"
+ },
+ "bdjbc": {
+  "name": "สำนักข่าวกัมพูชา AKP 28 ธ.ค. 2569",
+  "url": "https://www.akp.gov.kh/post/detail/390720",
+  "primary": true,
+  "found": "2569-12-30"
+ },
+ "bdjs": {
+  "name": "อมรินทร์ทีวี ก.ค. 2569",
+  "url": "https://www.amarintv.com/news/social/553092",
+  "primary": false,
+  "found": "2569-12-30"
+ },
+ "bdmine": {
+  "name": "Reuters ผ่าน The Star 16 ต.ค. 2568",
+  "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/10/16/landmines-that-sparked-the-thai-cambodia-clash-were-likely-newly-laid-experts-say",
+  "primary": false,
+  "found": "2569-12-30"
+ },
+ "bdcsis": {
+  "name": "CSIS ม.ค. 2569",
+  "url": "https://www.csis.org/analysis/fraud-frontlines-scam-centers-caught-cambodia-thailand-conflict",
+  "primary": true,
+  "found": "2569-12-30"
+ },
+ "bdmay": {
+  "name": "CSIS Latest on Southeast Asia มิ.ย. 2568",
+  "url": "https://www.csis.org/blogs/latest-southeast-asia/latest-southeast-asia-border-row-threatens-topple-thai-government",
+  "primary": true,
+  "found": "2569-12-30"
+ },
+ "bdun": {
+  "name": "UN DPPA 24 ก.ค. 2568",
+  "url": "https://dppa.dfs.un.org/en/world-news-brief-thailand-cambodia-border-hostilities-humanitarian-efforts-syria-and-attacks-across",
+  "primary": true,
+  "found": "2569-12-30"
  }
 }
